@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Колесо баланса — Путеводитель</title>
+  <meta
+    name="description"
+    content="Интерактивное колесо баланса: оцени важные сферы жизни, сохрани результат и принеси его на сессию."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Путеводитель</a>
+
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="test.html">Оценить состояние</a>
+        <a href="balance.html">Колесо баланса</a>
+      </nav>
+
+      <a
+        class="button button-primary header-button"
+        href="https://danielapsy.github.io/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Психолог Даниэла Шандлоренко
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-inner">
+          <p class="section-label">классический инструмент самонаблюдения</p>
+          <h1>Колесо баланса</h1>
+          <p>
+            Мягко оцени важные сферы жизни, посмотри на общую картину,
+            зафиксируй опоры и зоны внимания, а затем сохрани результат себе
+            и возьми его на консультацию.
+          </p>
+
+          <div class="hero-buttons">
+            <a class="button button-primary" href="#balance-tool">Заполнить колесо</a>
+            <a class="button button-secondary" href="#session-note">Заметки к сессии</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="balance-tool">
+      <div class="container balance-grid">
+        <section class="balance-visual-card">
+          <div class="balance-card-head">
+            <div>
+              <p class="section-label">визуальная картина</p>
+              <h2>Твоё колесо баланса</h2>
+            </div>
+            <div class="balance-average-box">
+              <span>Средний уровень</span>
+              <strong id="averageScore">0.0</strong>
+            </div>
+          </div>
+
+          <div class="wheel-stage" id="wheelStage"></div>
+
+          <div class="wheel-summary-grid">
+            <article class="summary-soft-card">
+              <p class="summary-label">сейчас опора</p>
+              <h3 id="bestCategory">—</h3>
+            </article>
+
+            <article class="summary-soft-card">
+              <p class="summary-label">зона внимания</p>
+              <h3 id="lowestCategory">—</h3>
+            </article>
+          </div>
+
+          <div class="wheel-legend" id="wheelLegend"></div>
+
+          <div class="result-actions">
+            <button class="button button-primary" id="downloadSvgBtn" type="button">
+              Скачать колесо
+            </button>
+            <button class="button button-secondary" id="downloadTxtBtn" type="button">
+              Скачать результат
+            </button>
+            <button class="button button-secondary" id="resetBalanceBtn" type="button">
+              Сбросить
+            </button>
+          </div>
+        </section>
+
+        <section class="balance-controls-card">
+          <div class="balance-card-head">
+            <div>
+              <p class="section-label">настройка сфер</p>
+              <h2>Двигай ползунки и смотри, как меняется колесо</h2>
+            </div>
+          </div>
+
+          <div id="categoriesContainer" class="balance-controls-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section muted-section" id="session-note">
+      <div class="container">
+        <section class="session-note-card">
+          <p class="section-label">подготовка к сессии</p>
+          <h2>Что хочется обсудить по итогам колеса</h2>
+          <p class="session-note-text">
+            Зафиксируй свои наблюдения: где сейчас больше опоры, что проседает,
+            на что хочется обратить внимание и что принести в разговор с психологом.
+          </p>
+
+          <textarea
+            id="sessionNotes"
+            class="session-textarea"
+            placeholder="Например: меня особенно задевает тема отдыха и восстановления; хочется обсудить чувство вины за паузы, перегруз и трудность разрешать себе отдых..."
+          ></textarea>
+
+          <div class="result-actions">
+            <button class="button button-primary" id="downloadNotesBtn" type="button">
+              Скачать заметки к сессии
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">Путеводитель</p>
+        <p class="footer-text">
+          Бережная подготовка к сессии и самоподдержка между встречами.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://danielapsy.github.io/" target="_blank" rel="noopener noreferrer">Создатель «Путеводителя» — психолог Даниэла Шандлоренко</a>
+        <a href="https://www.youtube.com/@dnevpsy" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://calimeraclub.tilda.ws/memamirpodp" target="_blank" rel="noopener noreferrer">Карта дня</a>
+      </div>
+    </div>
+
+    <div class="container disclaimer">
+      <p>
+        Материалы сайта носят информационный и поддерживающий характер. Сайт не
+        заменяет консультацию психолога, психотерапевта или врача и не предназначен
+        для постановки диагноза. Если ваше состояние ухудшилось или вы находитесь
+        в кризисе, пожалуйста, обратитесь за профессиональной помощью.
+      </p>
+      <p class="developer-credit">Разработка сайта — Любовь Зимина.</p>
+    </div>
+  </footer>
+
+  <script src="balance.js"></script>
+</body>
+</html>
