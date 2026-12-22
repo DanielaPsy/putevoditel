@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Оцениваем состояние — Путеводитель</title>
+  <meta
+    name="description"
+    content="Мягкий тест самонаблюдения: оцени своё состояние и получи бережную рекомендацию."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Путеводитель</a>
+
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="test.html">Оценить состояние</a>
+        <a href="https://calimeraclub.tilda.ws/memamirpodp" target="_blank" rel="noopener noreferrer">Карта дня</a>
+      </nav>
+
+      <a
+        class="button button-primary header-button"
+        href="https://danielapsy.github.io/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Психолог Даниэла Шандлоренко
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-inner">
+          <p class="section-label">оценка состояния</p>
+          <h1>Оцениваем состояние</h1>
+          <p>
+            Это не медицинский тест и не диагностика. Это мягкий способ заметить,
+            что сейчас происходит с тобой, и получить одну небольшую практику,
+            которая может поддержать тебя именно сейчас.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container test-layout">
+        <div class="test-card">
+          <h2>Ответь на 20 вопросов</h2>
+          <p class="small-note">
+            Выбирай тот вариант, который лучше всего отражает твоё состояние за последнее время.
+          </p>
+
+          <form id="stateTestForm"></form>
+
+          <div class="test-actions">
+            <button class="button button-primary" id="calculateBtn" type="button">
+              Показать результат
+            </button>
+            <button class="button button-secondary" id="resetBtn" type="button">
+              Очистить ответы
+            </button>
+          </div>
+        </div>
+
+        <aside class="result-card">
+          <h2>Твой результат</h2>
+          <div id="resultContent" class="result-placeholder">
+            <p>
+              После прохождения теста здесь появится мягкое описание состояния,
+              одна рекомендация по практике и вопрос, который можно взять с собой в размышление или на сессию.
+            </p>
+          </div>
+
+          <div class="result-actions">
+            <button class="button button-secondary" id="downloadBtn" type="button">
+              Скачать результат
+            </button>
+          </div>
+
+          <p class="download-note">
+            Результат сохранится в текстовом файле, который можно оставить себе
+            или принести на консультацию.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">Путеводитель</p>
+        <p class="footer-text">
+          Бережная подготовка к сессии и самоподдержка между встречами.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://danielapsy.github.io/" target="_blank" rel="noopener noreferrer">Создатель «Путеводителя» — психолог Даниэла Шандлоренко</a>
+        <a href="https://www.youtube.com/@dnevpsy" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://calimeraclub.tilda.ws/memamirpodp" target="_blank" rel="noopener noreferrer">Карта дня</a>
+      </div>
+    </div>
+
+    <div class="container disclaimer">
+      <p>
+        Материалы сайта носят информационный и поддерживающий характер. Сайт не
+        заменяет консультацию психолога, психотерапевта или врача и не предназначен
+        для постановки диагноза. Если ваше состояние ухудшилось или вы находитесь
+        в кризисе, пожалуйста, обратитесь за профессиональной помощью.
+      </p>
+      <p class="developer-credit">Разработка сайта — Любовь Зимина.</p>
+    </div>
+  </footer>
+
+  <script src="test.js"></script>
+</body>
+</html>
