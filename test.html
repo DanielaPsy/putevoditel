@@ -36,57 +36,64 @@
     <section class="page-hero">
       <div class="container">
         <div class="page-hero-inner">
-          <p class="section-label">оценка состояния</p>
+          <p class="section-label">мягкое самонаблюдение</p>
           <h1>Оцениваем состояние</h1>
           <p>
-            Это не медицинский тест и не диагностика. Это мягкий способ заметить,
-            что сейчас происходит с тобой, и получить одну небольшую практику,
-            которая может поддержать тебя именно сейчас.
+            Это не медицинская диагностика, а бережный способ заметить,
+            что сейчас с тобой происходит, и получить одну подходящую практику,
+            которую можно взять с собой в день, в размышление или на сессию.
           </p>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container test-layout">
-        <div class="test-card">
-          <h2>Ответь на 20 вопросов</h2>
-          <p class="small-note">
-            Выбирай тот вариант, который лучше всего отражает твоё состояние за последнее время.
-          </p>
+    <section class="section test-section">
+      <div class="container test-shell">
+        <div class="test-topbar">
+          <div>
+            <p class="test-step-label">Вопрос <span id="currentQuestion">1</span> из <span id="totalQuestions">24</span></p>
+            <h2 class="test-title">Выбери тот вариант, который сейчас ближе всего</h2>
+          </div>
+          <a class="button button-secondary mini-back" href="index.html">На главную</a>
+        </div>
 
-          <form id="stateTestForm"></form>
-
-          <div class="test-actions">
-            <button class="button button-primary" id="calculateBtn" type="button">
-              Показать результат
-            </button>
-            <button class="button button-secondary" id="resetBtn" type="button">
-              Очистить ответы
-            </button>
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
           </div>
         </div>
 
-        <aside class="result-card">
-          <h2>Твой результат</h2>
-          <div id="resultContent" class="result-placeholder">
-            <p>
-              После прохождения теста здесь появится мягкое описание состояния,
-              одна рекомендация по практике и вопрос, который можно взять с собой в размышление или на сессию.
-            </p>
-          </div>
+        <div class="test-layout-single">
+          <section class="question-card" id="questionCard">
+            <p class="question-category" id="questionCategory">Состояние</p>
+            <h3 class="question-main" id="questionText">Загрузка вопроса…</h3>
 
-          <div class="result-actions">
-            <button class="button button-secondary" id="downloadBtn" type="button">
-              Скачать результат
-            </button>
-          </div>
+            <div class="answers-stack" id="answersContainer"></div>
 
-          <p class="download-note">
-            Результат сохранится в текстовом файле, который можно оставить себе
-            или принести на консультацию.
-          </p>
-        </aside>
+            <div class="question-nav">
+              <button class="button button-secondary" id="prevBtn" type="button">Назад</button>
+              <button class="button button-secondary" id="resetBtn" type="button">Начать заново</button>
+            </div>
+          </section>
+
+          <aside class="result-panel" id="resultPanel">
+            <div class="result-panel-inner">
+              <p class="section-label">твой результат</p>
+              <div id="resultContent" class="result-empty">
+                <h3>Здесь появится итог</h3>
+                <p>
+                  После последнего ответа ты увидишь бережное описание состояния,
+                  подходящую практику, фокус внимания и сможешь сохранить результат себе.
+                </p>
+              </div>
+
+              <div class="result-actions hidden" id="resultActions">
+                <button class="button button-primary" id="downloadBtn" type="button">Скачать результат</button>
+                <button class="button button-secondary" id="restartBtn" type="button">Пройти ещё раз</button>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   </main>
