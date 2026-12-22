@@ -27,7 +27,7 @@ const questions = [
   { text: "Сейчас мне особенно нужна мягкость, поддержка и разрешение замедлиться.", category: "support", label: "Потребность в поддержке" },
   { text: "Мне важнее не 'собраться любой ценой', а обойтись с собой бережнее.", category: "support", label: "Потребность в поддержке" },
   { text: "Я чувствую, что одна небольшая практика могла бы меня заметно поддержать.", category: "support", label: "Потребность в поддержке" },
-  { text: "Мне хочется лучше понять себя перед встречей с психологом или важным разговором.", category: "support", label: "Потребность в поддержке" }
+  { text: "Мне хочется поговорить о моей проблеме с психологом.", category: "support", label: "Потребность в поддержке" }
 ];
 
 const answers = [
@@ -152,39 +152,47 @@ function renderQuestion() {
   questionTextEl.textContent = question.text;
   answersContainer.innerHTML = "";
 
-  answers.forEach((answer) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "answer-card";
+  const answersToRender = currentIndex === 19
+  ? [
+      { value: 4, label: "Да" },
+      { value: 0, label: "Нет" },
+      { value: 2, label: "Не уверен(а)" }
+    ]
+  : answers;
 
-    if (selectedAnswers[currentIndex] === answer.value) {
-      button.classList.add("selected");
-    }
+answersToRender.forEach((answer) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "answer-card";
 
-    button.innerHTML = `
-      <span class="answer-dot"></span>
-      <span class="answer-text">${answer.label}</span>
-    `;
+  if (selectedAnswers[currentIndex] === answer.value) {
+    button.classList.add("selected");
+  }
 
-    button.addEventListener("click", () => {
-      selectedAnswers[currentIndex] = answer.value;
-      renderQuestion();
-      updateProgress();
+  button.innerHTML = `
+    <span class="answer-dot"></span>
+    <span class="answer-text">${answer.label}</span>
+  `;
 
-      setTimeout(() => {
-        if (currentIndex < questions.length - 1) {
-          currentIndex += 1;
-          renderQuestion();
-          updateProgress();
-          scrollToQuestion();
-        } else {
-          showResult();
-        }
-      }, 180);
-    });
+  button.addEventListener("click", () => {
+    selectedAnswers[currentIndex] = answer.value;
+    renderQuestion();
+    updateProgress();
 
-    answersContainer.appendChild(button);
+    setTimeout(() => {
+      if (currentIndex < questions.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+        updateProgress();
+        scrollToQuestion();
+      } else {
+        showResult();
+      }
+    }, 180);
   });
+
+  answersContainer.appendChild(button);
+});
 
   prevBtn.disabled = currentIndex === 0;
 }
