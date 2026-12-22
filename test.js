@@ -1,239 +1,270 @@
 const questions = [
-  {
-    text: "Мне трудно по-настоящему расслабиться, даже когда внешне ничего срочного не происходит.",
-    category: "anxiety"
-  },
-  {
-    text: "Я часто замечаю внутреннее напряжение, суету мыслей или ощущение тревожного фона.",
-    category: "anxiety"
-  },
-  {
-    text: "Мне бывает сложно замедлиться и просто побыть в моменте.",
-    category: "anxiety"
-  },
-  {
-    text: "Даже небольшие поводы могут вызывать у меня сильное беспокойство.",
-    category: "anxiety"
-  },
-  {
-    text: "У меня есть ощущение, что я всё время должна что-то удерживать под контролем.",
-    category: "overload"
-  },
-  {
-    text: "Мне трудно сосредоточиться на одной задаче, потому что в голове слишком много всего одновременно.",
-    category: "overload"
-  },
-  {
-    text: "Я часто чувствую, что дел слишком много, а внутренних сил недостаточно.",
-    category: "overload"
-  },
-  {
-    text: "Мне тяжело понять, с чего начать, когда задач или переживаний накапливается слишком много.",
-    category: "overload"
-  },
-  {
-    text: "В последнее время я чувствую усталость, которую не всегда удаётся восстановить даже после отдыха.",
-    category: "exhaustion"
-  },
-  {
-    text: "У меня стало меньше энергии на обычные дела, которые раньше давались легче.",
-    category: "exhaustion"
-  },
-  {
-    text: "Мне сложно включаться в дела, даже если я понимаю, что они важны.",
-    category: "exhaustion"
-  },
-  {
-    text: "Иногда мне хочется просто отстраниться от всего и никого не видеть.",
-    category: "exhaustion"
-  },
-  {
-    text: "Мне бывает трудно понять, что я чувствую на самом деле.",
-    category: "self_contact"
-  },
-  {
-    text: "Я часто замечаю, что живу на автомате и не успеваю услышать себя.",
-    category: "self_contact"
-  },
-  {
-    text: "Мне непросто назвать, в чём я сейчас действительно нуждаюсь.",
-    category: "self_contact"
-  },
-  {
-    text: "Я откладываю важные разговоры с собой или с другими, даже если внутри уже накопилось много.",
-    category: "self_contact"
-  },
-  {
-    text: "Сейчас мне особенно нужна опора, ясность или внутреннее разрешение замедлиться.",
-    category: "support"
-  },
-  {
-    text: "Я чувствую, что мне была бы полезна одна небольшая, но посильная практика поддержки.",
-    category: "support"
-  },
-  {
-    text: "Мне важно не просто справляться, а делать это более бережно по отношению к себе.",
-    category: "support"
-  },
-  {
-    text: "Сейчас мне хочется лучше понять своё состояние перед встречей с психологом или важным разговором.",
-    category: "support"
-  }
+  { text: "Мне трудно по-настоящему расслабиться, даже когда ничего срочного не происходит.", category: "anxiety", label: "Тревожное напряжение" },
+  { text: "Я замечаю внутреннюю суету, напряжение в теле или фон тревоги без понятной причины.", category: "anxiety", label: "Тревожное напряжение" },
+  { text: "Даже небольшие поводы могут вызывать у меня сильное беспокойство.", category: "anxiety", label: "Тревожное напряжение" },
+  { text: "Мне сложно остановить поток мыслей и вернуть себе спокойствие.", category: "anxiety", label: "Тревожное напряжение" },
+
+  { text: "У меня ощущение, что на мне слишком много всего одновременно.", category: "overload", label: "Перегруз" },
+  { text: "Мне трудно выбрать, с чего начать, потому что задач и мыслей слишком много.", category: "overload", label: "Перегруз" },
+  { text: "Я как будто всё время должна что-то удерживать под контролем.", category: "overload", label: "Перегруз" },
+  { text: "Даже отдых не всегда помогает почувствовать, что я разгрузилась.", category: "overload", label: "Перегруз" },
+
+  { text: "В последнее время мне не хватает энергии даже на привычные дела.", category: "exhaustion", label: "Истощение" },
+  { text: "Я чувствую усталость, которая накапливается и не проходит быстро.", category: "exhaustion", label: "Истощение" },
+  { text: "Иногда мне хочется отстраниться от всего и никого не видеть.", category: "exhaustion", label: "Истощение" },
+  { text: "Мне трудно включаться в дела, даже если я понимаю, что они важны.", category: "exhaustion", label: "Истощение" },
+
+  { text: "Мне бывает трудно понять, что я на самом деле чувствую.", category: "self_contact", label: "Контакт с собой" },
+  { text: "Я замечаю, что живу на автомате и редко успеваю услышать себя.", category: "self_contact", label: "Контакт с собой" },
+  { text: "Мне непросто назвать, в чём я сейчас действительно нуждаюсь.", category: "self_contact", label: "Контакт с собой" },
+  { text: "Внутри как будто есть важные чувства, которым не хватает места.", category: "self_contact", label: "Контакт с собой" },
+
+  { text: "Мне сложно принимать решения, даже небольшие, потому что я сомневаюсь в себе.", category: "uncertainty", label: "Неопределённость" },
+  { text: "Я часто зависаю между вариантами и откладываю выбор.", category: "uncertainty", label: "Неопределённость" },
+  { text: "Сейчас мне особенно не хватает ясности и внутренней опоры.", category: "uncertainty", label: "Неопределённость" },
+  { text: "Я боюсь ошибиться, поэтому мне трудно двигаться дальше.", category: "uncertainty", label: "Неопределённость" },
+
+  { text: "Сейчас мне особенно нужна мягкость, поддержка и разрешение замедлиться.", category: "support", label: "Потребность в поддержке" },
+  { text: "Мне важнее не 'собраться любой ценой', а обойтись с собой бережнее.", category: "support", label: "Потребность в поддержке" },
+  { text: "Я чувствую, что одна небольшая практика могла бы меня заметно поддержать.", category: "support", label: "Потребность в поддержке" },
+  { text: "Мне хочется лучше понять себя перед встречей с психологом или важным разговором.", category: "support", label: "Потребность в поддержке" }
 ];
 
 const answers = [
   { value: 0, label: "Почти не про меня" },
-  { value: 1, label: "Иногда" },
-  { value: 2, label: "Часто" },
-  { value: 3, label: "Почти постоянно" }
+  { value: 1, label: "Скорее редко" },
+  { value: 2, label: "Иногда" },
+  { value: 3, label: "Часто" },
+  { value: 4, label: "Очень откликается" }
 ];
 
 const resultsMap = {
   anxiety: {
     title: "Сейчас более заметно тревожное напряжение",
     description:
-      "Похоже, внутри накопилось много напряжения, ожидания и фоновой тревоги. Возможно, сейчас особенно важно не усиливать контроль, а немного замедлиться и вернуть себе ощущение опоры.",
-    practiceTitle: "Практика: дыхание 4–6 в течение 2 минут",
+      "Похоже, внутри накопилось напряжение, ожидание и желание всё удержать под контролем. Сейчас тебе может быть особенно важно не усиливать внутреннее давление, а возвращать ощущение безопасности и опоры шаг за шагом.",
+    focus:
+      "Фокус внимания: снизить внутреннюю интенсивность, дать телу сигнал безопасности и сократить количество одновременных переживаний.",
+    practiceTitle: "Практика: дыхание 4–6",
     practiceText:
-      "Сделай спокойный вдох на 4 счёта и мягкий длинный выдох на 6 счётов. Не стремись дышать идеально — важно лишь немного снизить внутреннюю интенсивность.",
+      "Сделай вдох на 4 счёта и мягкий выдох на 6. Повтори 8–10 циклов. Не нужно дышать идеально — достаточно просто сделать выдох чуть длиннее вдоха.",
+    secondPractice: "Дополнительно: назови 3 вещи, которые ты видишь вокруг, 2 звука, которые слышишь, и 1 телесное ощущение прямо сейчас.",
     reflection:
-      "Вопрос для размышления: что именно я сейчас пытаюсь удержать слишком сильно?"
+      "Вопрос к размышлению: что именно я сейчас пытаюсь удержать слишком сильно?"
   },
   overload: {
     title: "Сейчас более заметен перегруз",
     description:
-      "Возможно, у тебя накопилось слишком много задач, мыслей или эмоционального материала одновременно. В такие периоды важно не требовать от себя невозможного, а сузить фокус до одного посильного шага.",
+      "Возможно, в твоей системе слишком много задач, мыслей, ожиданий или незавершённостей одновременно. В такие периоды важно не требовать от себя всего сразу, а сузить фокус до одного следующего шага.",
+    focus:
+      "Фокус внимания: разгрузить голову, уменьшить объём одновременных задач и вернуть ощущение управляемости.",
     practiceTitle: "Практика: один следующий шаг",
     practiceText:
-      "Выбери только одно небольшое действие, которое можно сделать в ближайшие 10–15 минут. Не весь план, а только ближайший шаг.",
+      "Спроси себя: какой один небольшой шаг я могу сделать в ближайшие 10–15 минут? Запиши только его. Не весь план — только ближайшее действие.",
+    secondPractice: "Дополнительно: выпиши всё, что крутится в голове, в список и отметь одно действительно важное на сегодня.",
     reflection:
-      "Вопрос для размышления: что сейчас действительно является самым важным, а что можно отпустить или отложить?"
+      "Вопрос к размышлению: что сейчас правда важно, а что можно временно отпустить?"
   },
   exhaustion: {
     title: "Сейчас более заметно истощение",
     description:
-      "Похоже, твоей системе нужно не дополнительное давление, а восстановление. Возможно, сейчас особенно важно замечать уровень усталости, снижать внутренние требования и возвращать себе ресурс маленькими шагами.",
+      "Похоже, твоей системе сейчас нужнее не мобилизация, а восстановление. Возможно, накопившаяся усталость уже стала фоном, и потому важно не давить на себя ещё сильнее, а замечать реальные потребности тела и психики.",
+    focus:
+      "Фокус внимания: восстановление, снижение требований к себе и возвращение минимального ресурса маленькими действиями.",
     practiceTitle: "Практика: пауза на восстановление",
     practiceText:
-      "Спроси себя: что может поддержать меня в ближайшие 15 минут? Вода, тишина, еда, воздух, плед, короткий отдых, отказ от лишнего — выбери одно реальное действие.",
+      "Остановись и ответь на вопрос: что реально может поддержать меня в ближайшие 15 минут? Вода, еда, плед, тишина, воздух, короткий отдых, отказ от лишнего — выбери одно и сделай это.",
+    secondPractice: "Дополнительно: убери из сегодняшнего дня одно необязательное действие.",
     reflection:
-      "Вопрос для размышления: в чём я сейчас нуждаюсь больше всего — в усилии или в восстановлении?"
+      "Вопрос к размышлению: в чём я нуждаюсь больше — в усилии или в восстановлении?"
   },
   self_contact: {
     title: "Сейчас особенно важен контакт с собой",
     description:
-      "Похоже, внутри есть чувства, мысли или потребности, которым пока не хватает места и внимания. Возможно, тебе сейчас полезнее не торопиться с решениями, а сначала услышать себя чуть яснее.",
+      "Похоже, внутри есть чувства, мысли или потребности, которым пока не хватает места. Возможно, сейчас тебе полезнее не спешить с решениями, а сначала услышать себя немного яснее.",
+    focus:
+      "Фокус внимания: замедление, называние чувств и возвращение себе внутреннего пространства.",
     practiceTitle: "Практика: свободное письмо 5 минут",
     practiceText:
       "Поставь таймер на 5 минут и пиши без редактирования всё, что приходит в голову, начиная с фразы: «Сейчас со мной происходит…».",
+    secondPractice: "Дополнительно: заверши фразу «Если честно, мне сейчас очень важно…».",
     reflection:
-      "Вопрос для размышления: что внутри меня давно просится быть замеченным и названным?"
+      "Вопрос к размышлению: что во мне давно просится быть замеченным и названным?"
+  },
+  uncertainty: {
+    title: "Сейчас более заметна неопределённость",
+    description:
+      "Возможно, тебе сейчас сложно выбирать направление, принимать решения или доверять себе в выборе. Такое состояние часто требует не резкости, а прояснения: что важно, что реально и на что можно опереться уже сейчас.",
+    focus:
+      "Фокус внимания: уменьшить хаос выбора, вернуть себе чувство внутреннего компаса и опереться на ценности.",
+    practiceTitle: "Практика: три опоры выбора",
+    practiceText:
+      "Запиши три пункта: 1) что для меня сейчас важно, 2) что реально в моих силах, 3) какой самый бережный следующий шаг возможен сегодня.",
+    secondPractice: "Дополнительно: убери из рассмотрения хотя бы один вариант, который тебя только перегружает.",
+    reflection:
+      "Вопрос к размышлению: какой выбор был бы сейчас не идеальным, а достаточно хорошим?"
   },
   support: {
     title: "Сейчас особенно важны опора и бережность к себе",
     description:
-      "Похоже, ты уже замечаешь потребность не просто справляться, а делать это мягче и внимательнее к себе. Это хорошая точка для маленьких, но устойчивых шагов поддержки.",
-    practiceTitle: "Практика: вопрос к себе",
+      "Похоже, ты уже замечаешь, что тебе нужна не только эффективность, но и более тёплое, внимательное отношение к себе. Это хорошая точка для маленьких, устойчивых шагов поддержки.",
+    focus:
+      "Фокус внимания: не усиливать внутреннюю критику, а искать живую и посильную форму поддержки на сегодня.",
+    practiceTitle: "Практика: вопрос поддержки",
     practiceText:
-      "Остановись на минуту и спроси себя: «Что может поддержать меня сегодня по-настоящему, а не формально?» Запиши первый честный ответ.",
+      "Остановись на минуту и спроси себя: «Что могло бы поддержать меня сегодня по-настоящему, а не формально?» Запиши первый честный ответ.",
+    secondPractice: "Дополнительно: сделай одно маленькое действие заботы о себе в ближайший час.",
     reflection:
-      "Вопрос для размышления: какая форма поддержки сейчас была бы для меня действительно живой и посильной?"
+      "Вопрос к размышлению: какая форма поддержки сейчас ощущается для меня живой и реальной?"
   }
 };
 
-const form = document.getElementById("stateTestForm");
-const resultContent = document.getElementById("resultContent");
-const calculateBtn = document.getElementById("calculateBtn");
+const currentQuestionEl = document.getElementById("currentQuestion");
+const totalQuestionsEl = document.getElementById("totalQuestions");
+const progressFill = document.getElementById("progressFill");
+const questionCategoryEl = document.getElementById("questionCategory");
+const questionTextEl = document.getElementById("questionText");
+const answersContainer = document.getElementById("answersContainer");
+const prevBtn = document.getElementById("prevBtn");
 const resetBtn = document.getElementById("resetBtn");
+const restartBtn = document.getElementById("restartBtn");
 const downloadBtn = document.getElementById("downloadBtn");
+const resultContent = document.getElementById("resultContent");
+const resultActions = document.getElementById("resultActions");
+const questionCard = document.getElementById("questionCard");
 
+let currentIndex = 0;
+let selectedAnswers = new Array(questions.length).fill(null);
 let latestResultText = "";
 
-function renderQuestions() {
-  questions.forEach((question, index) => {
-    const wrapper = document.createElement("div");
-    wrapper.className = "question-block";
+totalQuestionsEl.textContent = questions.length;
 
-    const title = document.createElement("p");
-    title.className = "question-title";
-    title.textContent = `${index + 1}. ${question.text}`;
-    wrapper.appendChild(title);
-
-    const answersWrap = document.createElement("div");
-    answersWrap.className = "answers";
-
-    answers.forEach((answer) => {
-      const label = document.createElement("label");
-      label.className = "answer-option";
-
-      const input = document.createElement("input");
-      input.type = "radio";
-      input.name = `question-${index}`;
-      input.value = answer.value;
-
-      const span = document.createElement("span");
-      span.textContent = answer.label;
-
-      label.appendChild(input);
-      label.appendChild(span);
-      answersWrap.appendChild(label);
-    });
-
-    wrapper.appendChild(answersWrap);
-    form.appendChild(wrapper);
-  });
+function updateProgress() {
+  currentQuestionEl.textContent = Math.min(currentIndex + 1, questions.length);
+  const answeredCount = selectedAnswers.filter((item) => item !== null).length;
+  const progress = Math.max(((answeredCount) / questions.length) * 100, ((currentIndex) / questions.length) * 100);
+  progressFill.style.width = `${progress}%`;
 }
 
-function calculateResult() {
-  const categoryScores = {
+function renderQuestion() {
+  const question = questions[currentIndex];
+  questionCategoryEl.textContent = question.label;
+  questionTextEl.textContent = question.text;
+  answersContainer.innerHTML = "";
+
+  answers.forEach((answer) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "answer-card";
+
+    if (selectedAnswers[currentIndex] === answer.value) {
+      button.classList.add("selected");
+    }
+
+    button.innerHTML = `
+      <span class="answer-dot"></span>
+      <span class="answer-text">${answer.label}</span>
+    `;
+
+    button.addEventListener("click", () => {
+      selectedAnswers[currentIndex] = answer.value;
+      renderQuestion();
+      updateProgress();
+
+      setTimeout(() => {
+        if (currentIndex < questions.length - 1) {
+          currentIndex += 1;
+          renderQuestion();
+          updateProgress();
+          scrollToQuestion();
+        } else {
+          showResult();
+        }
+      }, 180);
+    });
+
+    answersContainer.appendChild(button);
+  });
+
+  prevBtn.disabled = currentIndex === 0;
+}
+
+function scrollToQuestion() {
+  questionCard.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function getScores() {
+  const scores = {
     anxiety: 0,
     overload: 0,
     exhaustion: 0,
     self_contact: 0,
+    uncertainty: 0,
     support: 0
   };
 
-  for (let i = 0; i < questions.length; i++) {
-    const selected = document.querySelector(`input[name="question-${i}"]:checked`);
-    if (!selected) {
-      alert("Пожалуйста, ответь на все вопросы, чтобы получить результат.");
-      return;
+  questions.forEach((question, index) => {
+    const answer = selectedAnswers[index];
+    if (answer !== null) {
+      scores[question.category] += answer;
     }
+  });
 
-    const value = Number(selected.value);
-    const category = questions[i].category;
-    categoryScores[category] += value;
-  }
+  return scores;
+}
 
+function getTopCategory(scores) {
   let topCategory = "support";
   let maxScore = -1;
 
-  for (const category in categoryScores) {
-    if (categoryScores[category] > maxScore) {
-      maxScore = categoryScores[category];
+  Object.keys(scores).forEach((category) => {
+    if (scores[category] > maxScore) {
+      maxScore = scores[category];
       topCategory = category;
     }
-  }
+  });
 
+  return topCategory;
+}
+
+function showResult() {
+  const unanswered = selectedAnswers.some((item) => item === null);
+  if (unanswered) return;
+
+  const scores = getScores();
+  const topCategory = getTopCategory(scores);
   const result = resultsMap[topCategory];
 
   resultContent.innerHTML = `
-    <div class="result-highlight">
-      <h3>${result.title}</h3>
-      <p>${result.description}</p>
+    <div class="result-badge">${result.title}</div>
+    <p class="result-description">${result.description}</p>
+
+    <div class="result-block">
+      <h3>Что сейчас может быть важным</h3>
+      <p>${result.focus}</p>
     </div>
 
-    <h3>${result.practiceTitle}</h3>
-    <p>${result.practiceText}</p>
+    <div class="result-block">
+      <h3>${result.practiceTitle}</h3>
+      <p>${result.practiceText}</p>
+      <p class="second-practice">${result.secondPractice}</p>
+    </div>
 
-    <h3>Что можно взять с собой</h3>
-    <p>${result.reflection}</p>
+    <div class="result-block">
+      <h3>Вопрос для размышления</h3>
+      <p>${result.reflection}</p>
+    </div>
 
     <p class="small-note">
       Этот результат не является диагнозом. Он может быть мягкой опорой для самонаблюдения,
       разговора с собой или подготовки к встрече со специалистом.
     </p>
   `;
+
+  resultActions.classList.remove("hidden");
+
+  progressFill.style.width = "100%";
+  currentQuestionEl.textContent = questions.length;
 
   latestResultText =
 `Путеводитель — результат оценки состояния
@@ -244,9 +275,15 @@ ${result.title}
 Описание:
 ${result.description}
 
+Что сейчас может быть важным:
+${result.focus}
+
 Рекомендованная практика:
 ${result.practiceTitle}
 ${result.practiceText}
+
+Дополнительная практика:
+${result.secondPractice}
 
 Вопрос для размышления:
 ${result.reflection}
@@ -259,22 +296,39 @@ ${result.reflection}
 
 Разработка сайта — Любовь Зимина
 `;
+
+  document.getElementById("resultPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function goPrev() {
+  if (currentIndex > 0) {
+    currentIndex -= 1;
+    renderQuestion();
+    updateProgress();
+    scrollToQuestion();
+  }
 }
 
 function resetTest() {
-  form.reset();
+  currentIndex = 0;
+  selectedAnswers = new Array(questions.length).fill(null);
+  latestResultText = "";
+  resultActions.classList.add("hidden");
   resultContent.innerHTML = `
+    <h3>Здесь появится итог</h3>
     <p>
-      После прохождения теста здесь появится мягкое описание состояния,
-      одна рекомендация по практике и вопрос, который можно взять с собой в размышление или на сессию.
+      После последнего ответа ты увидишь бережное описание состояния,
+      подходящую практику, фокус внимания и сможешь сохранить результат себе.
     </p>
   `;
-  latestResultText = "";
+  renderQuestion();
+  updateProgress();
+  scrollToQuestion();
 }
 
 function downloadResult() {
   if (!latestResultText) {
-    alert("Сначала пройди тест и получи результат.");
+    alert("Сначала заверши тест, чтобы сохранить результат.");
     return;
   }
 
@@ -282,15 +336,17 @@ function downloadResult() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "putevoditel-rezultat-sostoyaniya.txt";
+  link.download = "putevoditel-ocenka-sostoyaniya.txt";
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
 
-renderQuestions();
-
-calculateBtn.addEventListener("click", calculateResult);
+prevBtn.addEventListener("click", goPrev);
 resetBtn.addEventListener("click", resetTest);
+restartBtn.addEventListener("click", resetTest);
 downloadBtn.addEventListener("click", downloadResult);
+
+renderQuestion();
+updateProgress();
