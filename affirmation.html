@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Аффирмация дня — Путеводитель</title>
+  <meta
+    name="description"
+    content="Выбери тему и получи красивую поддерживающую аффирмацию дня."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Путеводитель</a>
+
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="test.html">Диагностика состояния</a>
+        <a href="balance.html">Колесо баланса</a>
+        <a href="affirmation.html">Аффирмация дня</a>
+      </nav>
+
+      <a
+        class="button button-primary header-button"
+        href="https://danielapsy.github.io/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Психолог Даниэла Шандлоренко
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-inner">
+          <p class="section-label">бережное послание</p>
+          <h1>Аффирмация дня</h1>
+          <p>
+            Выбери тему, которая откликается тебе сегодня больше всего,
+            и получи случайное поддерживающее послание. Всё здесь создано
+            для мягкого фокуса внимания, вдохновения и внутренней опоры.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container affirmation-layout">
+        <section class="affirmation-themes-card">
+          <div class="affirmation-card-head">
+            <div>
+              <p class="section-label">выбери тему</p>
+              <h2>Что волнует тебя больше всего сейчас</h2>
+            </div>
+          </div>
+
+          <div class="themes-grid" id="themesGrid">
+            <button class="theme-chip theme-happiness" data-theme="happiness" type="button">Счастье</button>
+            <button class="theme-chip theme-relationships" data-theme="relationships" type="button">Отношения</button>
+            <button class="theme-chip theme-success" data-theme="success" type="button">Успех</button>
+            <button class="theme-chip theme-trust" data-theme="trust" type="button">Доверие</button>
+            <button class="theme-chip theme-selfworth" data-theme="selfworth" type="button">Самооценка и здоровье</button>
+            <button class="theme-chip theme-calm" data-theme="calm" type="button">Внутреннее спокойствие</button>
+            <button class="theme-chip theme-women" data-theme="women" type="button">Для женщин</button>
+          </div>
+
+          <p class="theme-note">
+            После выбора темы появится случайная аффирмация. Если захочется —
+            можно получить другое послание в той же теме.
+          </p>
+        </section>
+
+        <section class="affirmation-result-card" id="affirmationResultCard">
+          <div class="affirmation-soft-bg affirmation-soft-bg-1"></div>
+          <div class="affirmation-soft-bg affirmation-soft-bg-2"></div>
+
+          <div class="affirmation-result-inner">
+            <p class="section-label">твоё послание</p>
+            <div class="affirmation-theme-badge" id="themeBadge">Выбери тему</div>
+
+            <blockquote class="affirmation-quote" id="affirmationQuote">
+              Нажми на одну из тем слева — и здесь появится поддерживающая аффирмация дня.
+            </blockquote>
+
+            <p class="affirmation-helper" id="affirmationHelper">
+              Ты можешь просто прочитать её, сохранить себе или взять как фокус дня.
+            </p>
+
+            <div class="result-actions">
+              <button class="button button-accent" id="newAffirmationBtn" type="button">
+                Другое послание
+              </button>
+              <button class="button button-secondary" id="copyAffirmationBtn" type="button">
+                Скопировать текст
+              </button>
+              <button class="button button-secondary" id="downloadAffirmationBtn" type="button">
+                Скачать
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section muted-section">
+      <div class="container">
+        <section class="affirmation-note-card">
+          <p class="section-label">как использовать</p>
+          <h2>Как можно работать с посланием</h2>
+
+          <div class="card-grid three-columns">
+            <article class="info-card">
+              <h3>Как фокус дня</h3>
+              <p>
+                Выбери одну фразу и возвращайся к ней в течение дня как к мягкой внутренней опоре.
+              </p>
+            </article>
+
+            <article class="info-card">
+              <h3>Как тему для размышления</h3>
+              <p>
+                Заметь, что из послания особенно откликнулось, а что вызвало внутреннее сопротивление.
+              </p>
+            </article>
+
+            <article class="info-card">
+              <h3>Как поддержку перед сессией</h3>
+              <p>
+                Иногда одна короткая фраза помогает заметить, о чём тебе на самом деле важно поговорить.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">Путеводитель</p>
+        <p class="footer-text">
+          Бережная подготовка к сессии и самоподдержка между встречами.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://danielapsy.github.io/" target="_blank" rel="noopener noreferrer">Создатель «Путеводителя» — психолог Даниэла Шандлоренко</a>
+        <a href="https://www.youtube.com/@dnevpsy" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://calimeraclub.tilda.ws/memamirpodp" target="_blank" rel="noopener noreferrer">Карта дня</a>
+      </div>
+    </div>
+
+    <div class="container disclaimer">
+      <p>
+        Материалы сайта носят информационный и поддерживающий характер. Сайт не
+        заменяет консультацию психолога, психотерапевта или врача и не предназначен
+        для постановки диагноза. Если ваше состояние ухудшилось или вы находитесь
+        в кризисе, пожалуйста, обратитесь за профессиональной помощью.
+      </p>
+      <p class="developer-credit">Разработка сайта — Любовь Зимина.</p>
+    </div>
+  </footer>
+
+  <script src="affirmation.js"></script>
+</body>
+</html>
