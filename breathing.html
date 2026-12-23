@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дыхательный таймер — Путеводитель</title>
+  <meta
+    name="description"
+    content="Мягкий дыхательный таймер с анимацией для самоподдержки, замедления и возвращения к себе."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Путеводитель</a>
+
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="test.html">Диагностика</a>
+        <a href="balance.html">Колесо баланса</a>
+        <a href="affirmation.html">Аффирмация дня</a>
+        <a href="breathing.html">Дыхание</a>
+        <a href="https://calimeraclub.tilda.ws/memamirpodp" target="_blank" rel="noopener noreferrer">Карта дня</a>
+      </nav>
+
+      <a
+        class="button button-primary header-button"
+        href="https://danielapsy.github.io/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Психолог Даниэла Шандлоренко
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-inner">
+          <p class="section-label">ритм · замедление · опора</p>
+          <h1>Дыхательный таймер</h1>
+          <p>
+            Пространство для мягкого возвращения к себе. Выбери ритм дыхания,
+            запусти таймер и следуй за пульсацией круга — вдох, выдох, пауза.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container breathing-layout">
+        <section class="breath-visual-card">
+          <div class="breath-card-head">
+            <div>
+              <p class="section-label">анимация дыхания</p>
+              <h2>Следуй за ритмом</h2>
+            </div>
+
+            <div class="time-pill">
+              <span>Осталось</span>
+              <strong id="remainingTime">02:00</strong>
+            </div>
+          </div>
+
+          <div class="breath-stage">
+            <div class="breath-orb-shell" id="breathOrbShell">
+              <div class="breath-ring breath-ring-outer"></div>
+              <div class="breath-ring breath-ring-middle"></div>
+              <div class="breath-orb tone-calm" id="breathOrb">
+                <div class="breath-orb-core"></div>
+              </div>
+            </div>
+
+            <div class="phase-block">
+              <p class="phase-label" id="phaseLabel">Готово к началу</p>
+              <h3 class="phase-count" id="phaseCount">Сделай мягкий вдох</h3>
+              <p class="phase-helper" id="phaseHelper">
+                Нажми «Старт», чтобы начать практику.
+              </p>
+            </div>
+          </div>
+
+          <div class="breath-status-row">
+            <article class="status-soft-card">
+              <p class="summary-label">ритм</p>
+              <h3 id="currentModeTitle">Мягкое дыхание 4–6</h3>
+            </article>
+
+            <article class="status-soft-card">
+              <p class="summary-label">длительность</p>
+              <h3 id="currentDurationLabel">2 минуты</h3>
+            </article>
+          </div>
+
+          <div class="soft-note-card">
+            <p>
+              Не нужно дышать идеально. Важно лишь позволить телу постепенно
+              подстроиться под ритм и немного снизить внутреннюю интенсивность.
+            </p>
+          </div>
+        </section>
+
+        <section class="breath-controls-card">
+          <div class="breath-card-head">
+            <div>
+              <p class="section-label">настройки</p>
+              <h2>Выбери ритм и время</h2>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3>Ритм дыхания</h3>
+            <div class="breath-chip-grid" id="modeButtons">
+              <button class="breath-chip active" data-mode="calm46" type="button">Мягкое 4–6</button>
+              <button class="breath-chip" data-mode="balance44" type="button">Ровное 4–4</button>
+              <button class="breath-chip" data-mode="box4444" type="button">Квадрат 4–4–4–4</button>
+              <button class="breath-chip" data-mode="deep55" type="button">Глубокое 5–5</button>
+            </div>
+            <p class="control-description" id="modeDescription">
+              Спокойный ритм с более длинным выдохом помогает мягко снижать напряжение.
+            </p>
+          </div>
+
+          <div class="control-group">
+            <h3>Длительность практики</h3>
+            <div class="breath-chip-grid duration-grid" id="durationButtons">
+              <button class="breath-chip active" data-duration="120" type="button">2 минуты</button>
+              <button class="breath-chip" data-duration="300" type="button">5 минут</button>
+              <button class="breath-chip" data-duration="600" type="button">10 минут</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3>Управление</h3>
+            <div class="result-actions breath-actions">
+              <button class="button button-primary" id="startBtn" type="button">Старт</button>
+              <button class="button button-secondary" id="pauseBtn" type="button">Пауза</button>
+              <button class="button button-card" id="resetBtn" type="button">Сбросить</button>
+            </div>
+          </div>
+
+          <div class="breath-complete hidden" id="completeMessage">
+            Практика завершена. Ты можешь сделать ещё один цикл, перейти к аффирмации дня
+            или просто немного побыть в тишине.
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">Путеводитель</p>
+        <p class="footer-text">
+          Бережная подготовка к сессии и самоподдержка между встречами.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://danielapsy.github.io/" target="_blank" rel="noopener noreferrer">Создатель «Путеводителя» — психолог Даниэла Шандлоренко</a>
+        <a href="https://www.youtube.com/@dnevpsy" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://calimeraclub.tilda.ws/memamirpodp" target="_blank" rel="noopener noreferrer">Карта дня</a>
+      </div>
+    </div>
+
+    <div class="container disclaimer">
+      <p>
+        Материалы сайта носят информационный и поддерживающий характер. Сайт не
+        заменяет консультацию психолога, психотерапевта или врача и не предназначен
+        для постановки диагноза. Если ваше состояние ухудшилось или вы находитесь
+        в кризисе, пожалуйста, обратитесь за профессиональной помощью.
+      </p>
+      <p class="developer-credit">Разработка сайта — Любовь Зимина.</p>
+    </div>
+  </footer>
+
+  <script src="breathing.js"></script>
+</body>
+</html>
