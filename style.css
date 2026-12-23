@@ -1039,3 +1039,84 @@ h3 {
     min-height: 160px;
   }
 }
+/* index page improvements */
+.button {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  min-height: 52px;
+  box-shadow: 0 10px 24px rgba(111, 98, 104, 0.12);
+}
+
+.button-primary {
+  background: linear-gradient(135deg, #8d5dc2 0%, #b86fae 100%);
+  color: #ffffff;
+  border: none;
+}
+
+.button-primary:hover {
+  background: linear-gradient(135deg, #7b4fb0 0%, #a85f9e 100%);
+}
+
+.button-secondary {
+  background: linear-gradient(135deg, #efe6fb 0%, #f4e9ef 100%);
+  color: #5b4f57;
+  border: 1px solid rgba(141, 93, 194, 0.28);
+}
+
+.button-secondary:hover {
+  background: linear-gradient(135deg, #e8dbfa 0%, #f0dce9 100%);
+}
+
+.button-accent {
+  background: linear-gradient(135deg, #6c9f97 0%, #8fb6a0 100%);
+  color: #ffffff;
+  border: none;
+}
+
+.button-accent:hover {
+  background: linear-gradient(135deg, #5b8f87 0%, #7da58f 100%);
+}
+
+.hero-buttons {
+  align-items: stretch;
+}
+
+.hero-buttons .button {
+  min-width: 220px;
+  justify-content: center;
+}
+
+.resource-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-action {
+  margin-top: 18px;
+}
+
+.resource-card .button {
+  margin-top: 0;
+}
+
+.feature-card,
+.info-card,
+.step-card {
+  border-radius: 22px;
+}
+
+.hero-card,
+.hero-content,
+.specialists-block {
+  border-radius: 30px;
+}
+
+@media (max-width: 720px) {
+  .hero-buttons .button {
+    min-width: 100%;
+  }
+
+  .card-action {
+    margin-top: 16px;
+  }
+}
