@@ -1679,3 +1679,11 @@ h3 {
     width: min(100%, 280px);
   }
 }
+
+/* index quick-start 4 cards */
+@media (min-width: 1025px) {
+  .four-columns.resource-grid-fix,
+  .card-grid.four-columns {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
