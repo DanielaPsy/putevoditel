@@ -1334,3 +1334,49 @@ h3 {
     font-size: 1.3rem;
   }
 }
+
+/* unified cards and buttons */
+.card-grid.three-columns {
+  align-items: stretch;
+}
+
+.resource-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.resource-card p {
+  flex-grow: 1;
+}
+
+.card-action {
+  margin-top: 18px;
+  display: flex;
+}
+
+.card-action .button {
+  width: 100%;
+  justify-content: center;
+}
+
+.button-card {
+  background: linear-gradient(135deg, #f0e6fb 0%, #efe4ef 100%);
+  color: #5b4f57;
+  border: 1px solid rgba(141, 93, 194, 0.22);
+  box-shadow: 0 10px 22px rgba(111, 98, 104, 0.10);
+}
+
+.button-card:hover {
+  background: linear-gradient(135deg, #eadbfd 0%, #ecdbe9 100%);
+}
+
+.specialists-block {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 720px) {
+  .card-action {
+    margin-top: 16px;
+  }
+}
