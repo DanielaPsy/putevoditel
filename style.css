@@ -1687,3 +1687,39 @@ h3 {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* mobile header fix */
+@media (max-width: 720px) {
+  .site-header {
+    position: static;
+    top: auto;
+    backdrop-filter: none;
+    background: rgba(252, 250, 248, 0.98);
+  }
+
+  .header-inner {
+    min-height: auto;
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nav a {
+    flex: 0 0 auto;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+}
