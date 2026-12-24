@@ -292,35 +292,16 @@ async function exportElementToPDF(element, filename) {
     document.body.classList.remove("pdf-capture");
   }
 }
-downloadAffirmationBtn.addEventListener("click", () => {
+downloadAffirmationBtn.addEventListener("click", async () => {
   if (!currentAffirmation) {
     alert("Сначала выбери тему и получи аффирмацию.");
     return;
   }
 
-  const content = `Путеводитель — Аффирмация дня
-
-Тема:
-${affirmationsByTheme[currentTheme].name}
-
-Послание:
-${currentAffirmation}
-
-Создатель «Путеводителя» — психолог Даниэла Шандлоренко
-Сайт психолога: https://danielapsy.github.io/
-
-Разработка сайта — Любовь Зимина`;
-
-  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "putevoditel-affirmation.txt";
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  await exportElementToPDF(
+    document.getElementById("affirmationResultCard"),
+    "putevoditel-affirmation.pdf"
+  );
 
   vibrateSoft();
 });
