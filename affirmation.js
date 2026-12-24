@@ -256,7 +256,42 @@ ${currentAffirmation}
     alert("Не удалось автоматически скопировать текст. Попробуй ещё раз.");
   }
 });
+async function exportElementToPDF(element, filename) {
+  if (!element) return;
 
+  const { jsPDF } = window.jspdf;
+
+  document.body.classList.add("pdf-capture");
+
+  try {
+    const canvas = await html2canvas(element, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#fcfaf8"
+    });
+
+    const imgData = canvas.toDataURL("image/png");
+    const pdf = new jsPDF("p", "pt", "a4");
+
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+
+    const maxWidth = pageWidth - 40;
+    const maxHeight = pageHeight - 40;
+
+    const scale = Math.min(maxWidth / canvas.width, maxHeight / canvas.height);
+    const imgWidth = canvas.width * scale;
+    const imgHeight = canvas.height * scale;
+
+    const x = (pageWidth - imgWidth) / 2;
+    const y = (pageHeight - imgHeight) / 2;
+
+    pdf.addImage(imgData, "PNG", x, y, imgWidth, imgHeight);
+    pdf.save(filename);
+  } finally {
+    document.body.classList.remove("pdf-capture");
+  }
+}
 downloadAffirmationBtn.addEventListener("click", () => {
   if (!currentAffirmation) {
     alert("Сначала выбери тему и получи аффирмацию.");
