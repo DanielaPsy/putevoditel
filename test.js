@@ -334,21 +334,14 @@ function resetTest() {
   scrollToQuestion();
 }
 
-function downloadResult() {
+async function downloadResult() {
   if (!latestResultText) {
     alert("Сначала заверши тест, чтобы сохранить результат.");
     return;
   }
 
-  const blob = new Blob([latestResultText], { type: "text/plain;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "putevoditel-ocenka-sostoyaniya.txt";
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  const resultPanel = document.getElementById("resultPanel");
+  await exportElementToPDF(resultPanel, "putevoditel-ocenka-sostoyaniya.pdf");
 }
 
 prevBtn.addEventListener("click", goPrev);
