@@ -50,6 +50,8 @@ const currentDurationLabelEl = document.getElementById("currentDurationLabel");
 const modeDescriptionEl = document.getElementById("modeDescription");
 const breathOrb = document.getElementById("breathOrb");
 const breathOrbShell = document.getElementById("breathOrbShell");
+const breathOrbButton = document.getElementById("breathOrbButton");
+const breathOrbButtonLabel = document.getElementById("breathOrbButtonLabel");
 const startBtn = document.getElementById("startBtn");
 const pauseBtn = document.getElementById("pauseBtn");
 const resetBtn = document.getElementById("resetBtn");
@@ -101,6 +103,10 @@ function updateStaticTexts() {
   remainingTimeEl.textContent = formatTime(state.sessionSeconds);
 }
 
+function setOrbLabel(text) {
+  breathOrbButtonLabel.textContent = text;
+}
+
 function applyTone(tone) {
   breathOrb.classList.remove("tone-inhale", "tone-exhale", "tone-hold", "tone-calm");
   breathOrbShell.classList.remove("shell-inhale", "shell-exhale", "shell-hold", "shell-calm");
@@ -123,9 +129,10 @@ function applyTone(tone) {
 function setIdleState() {
   phaseLabelEl.textContent = "Готово к началу";
   phaseCountEl.textContent = "Сделай мягкий вдох";
-  phaseHelperEl.textContent = "Нажми «Старт», чтобы начать практику.";
+  phaseHelperEl.textContent = "Нажми на круг или кнопку «Старт», чтобы начать практику.";
   breathOrb.style.transform = "scale(0.94)";
   applyTone("calm");
+  setOrbLabel("Старт");
 }
 
 function announcePhase(phase) {
@@ -133,6 +140,7 @@ function announcePhase(phase) {
   phaseCountEl.textContent = `${phase.duration} сек`;
   phaseHelperEl.textContent = phase.helper;
   applyTone(phase.tone);
+  setOrbLabel("Пауза");
   vibrateSoft();
 }
 
@@ -155,6 +163,7 @@ function completeSession() {
   applyTone("calm");
   completeMessage.classList.remove("hidden");
   startBtn.textContent = "Старт";
+  setOrbLabel("Ещё раз");
   vibrateSoft();
 }
 
@@ -214,6 +223,7 @@ function startBreathing() {
     state.phaseStartedAt = now;
     state.lastPhaseMarker = "";
     startBtn.textContent = "Продолжить";
+    setOrbLabel("Пауза");
     stopAnimationLoop();
     state.rafId = requestAnimationFrame(animate);
     return;
@@ -225,6 +235,7 @@ function startBreathing() {
     state.phaseStartedAt += pausedDelta;
     state.paused = false;
     startBtn.textContent = "Продолжить";
+    setOrbLabel("Пауза");
     stopAnimationLoop();
     state.rafId = requestAnimationFrame(animate);
   }
@@ -232,13 +243,15 @@ function startBreathing() {
 
 function pauseBreathing() {
   if (!state.running || state.paused) return;
+
   state.paused = true;
   state.pausedAt = performance.now();
   stopAnimationLoop();
   phaseLabelEl.textContent = "Пауза";
   phaseCountEl.textContent = "Можно передохнуть";
-  phaseHelperEl.textContent = "Когда будешь готов(а), нажми «Продолжить».";
+  phaseHelperEl.textContent = "Когда будешь готов(а), нажми на круг или кнопку «Продолжить».";
   applyTone("hold");
+  setOrbLabel("Продолжить");
 }
 
 function resetBreathing() {
@@ -255,6 +268,20 @@ function resetBreathing() {
   startBtn.textContent = "Старт";
   updateStaticTexts();
   setIdleState();
+}
+
+function toggleOrbAction() {
+  if (!state.running) {
+    startBreathing();
+    return;
+  }
+
+  if (state.paused) {
+    startBreathing();
+    return;
+  }
+
+  pauseBreathing();
 }
 
 function updateMode(modeKey) {
@@ -286,6 +313,7 @@ durationButtons.addEventListener("click", (event) => {
 startBtn.addEventListener("click", startBreathing);
 pauseBtn.addEventListener("click", pauseBreathing);
 resetBtn.addEventListener("click", resetBreathing);
+breathOrbButton.addEventListener("click", toggleOrbAction);
 
 updateStaticTexts();
 setIdleState();
