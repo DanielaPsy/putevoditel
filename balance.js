@@ -324,7 +324,49 @@ function downloadTXT(filename = "putevoditel-koleso-balansa.txt") {
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
+async function exportElementToPDF(element, filename, secondElement = null) {
+  if (!element) return;
 
+  const { jsPDF } = window.jspdf;
+  const elements = secondElement ? [element, secondElement] : [element];
+
+  document.body.classList.add("pdf-capture");
+
+  try {
+    const pdf = new jsPDF("p", "pt", "a4");
+
+    for (let i = 0; i < elements.length; i++) {
+      const target = elements[i];
+
+      const canvas = await html2canvas(target, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#fcfaf8"
+      });
+
+      const imgData = canvas.toDataURL("image/png");
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+
+      const maxWidth = pageWidth - 40;
+      const maxHeight = pageHeight - 40;
+
+      const scale = Math.min(maxWidth / canvas.width, maxHeight / canvas.height);
+      const imgWidth = canvas.width * scale;
+      const imgHeight = canvas.height * scale;
+
+      const x = (pageWidth - imgWidth) / 2;
+      const y = (pageHeight - imgHeight) / 2;
+
+      if (i > 0) pdf.addPage();
+      pdf.addImage(imgData, "PNG", x, y, imgWidth, imgHeight);
+    }
+
+    pdf.save(filename);
+  } finally {
+    document.body.classList.remove("pdf-capture");
+  }
+}
 function resetBalance() {
   balanceCategories.forEach((item, index) => {
     item.value = initialBalanceValues[index];
