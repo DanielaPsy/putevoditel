@@ -1778,3 +1778,20 @@ h3 {
 .nav {
   margin-left: auto;
 }
+
+/* developer link */
+.developer-credit a {
+  color: var(--plum-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.developer-credit a:hover {
+  opacity: 0.85;
+}
+
+/* hide controls while saving pdf */
+.pdf-capture .pdf-hide {
+  display: none !important;
+}
