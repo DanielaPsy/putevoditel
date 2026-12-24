@@ -1795,3 +1795,79 @@ h3 {
 .pdf-capture .pdf-hide {
   display: none !important;
 }
+
+/* faq */
+.faq-section {
+  padding-top: 10px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 14px;
+  max-width: 900px;
+}
+
+.faq-item {
+  background: rgba(252, 250, 248, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 0;
+  overflow: hidden;
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 22px;
+  font-weight: 700;
+  color: var(--plum-dark);
+  position: relative;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.faq-item[open] summary::after {
+  content: "–";
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 22px 20px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.privacy-note {
+  margin-top: 12px !important;
+  font-size: 0.9rem !important;
+  color: var(--muted);
+  opacity: 0.95;
+}
+
+@media (max-width: 720px) {
+  .faq-item summary {
+    padding: 18px 18px;
+    padding-right: 46px;
+  }
+
+  .faq-item p {
+    padding: 0 18px 18px;
+  }
+
+  .faq-item summary::after {
+    right: 18px;
+  }
+}
