@@ -70,8 +70,8 @@ function buildWheelSVG() {
       <polygon
         points="${getPolygonPoints(ringRadius, cx, cy)}"
         fill="none"
-        stroke="${index === 9 ? 'rgba(111,98,104,0.24)' : 'rgba(111,98,104,0.10)'}"
-        stroke-width="${index === 9 ? '1.4' : '1'}"
+        stroke="${index === 9 ? "rgba(111,98,104,0.24)" : "rgba(111,98,104,0.10)"}"
+        stroke-width="${index === 9 ? "1.4" : "1"}"
       />
     `;
   }).join("");
@@ -261,69 +261,6 @@ function renderControls() {
   });
 }
 
-function downloadSVG() {
-  const svg = document.getElementById("balanceSvg");
-  if (!svg) return;
-
-  const serializer = new XMLSerializer();
-  const source = serializer.serializeToString(svg);
-  const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "putevoditel-koleso-balansa.svg";
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
-}
-
-function getSummaryText() {
-  const avg = (
-    balanceCategories.reduce((sum, item) => sum + item.value, 0) / balanceCategories.length
-  ).toFixed(1);
-
-  const sorted = [...balanceCategories].sort((a, b) => b.value - a.value);
-  const note = sessionNotes.value.trim();
-
-  return `Путеводитель — Колесо баланса
-
-Средний уровень:
-${avg}
-
-Показатели по сферам:
-${balanceCategories.map((item) => `- ${item.name}: ${item.value}/10`).join("\n")}
-
-Сейчас опора:
-${sorted[0].name} — ${sorted[0].value}/10
-
-Зона внимания:
-${sorted[sorted.length - 1].name} — ${sorted[sorted.length - 1].value}/10
-
-Заметки к сессии:
-${note ? note : "Пока не заполнено"}
-
-Создатель «Путеводителя» — психолог Даниэла Шандлоренко
-Сайт психолога: https://danielapsy.github.io/
-
-Разработка сайта — Любовь Зимина
-`;
-}
-
-function downloadTXT(filename = "putevoditel-koleso-balansa.txt") {
-  const text = getSummaryText();
-  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
-}
 async function exportElementToPDF(element, filename, secondElement = null) {
   if (!element) return;
 
@@ -341,7 +278,8 @@ async function exportElementToPDF(element, filename, secondElement = null) {
       const canvas = await html2canvas(target, {
         scale: 2,
         useCORS: true,
-        backgroundColor: "#fcfaf8"
+        backgroundColor: "#fcfaf8",
+        scrollY: -window.scrollY
       });
 
       const imgData = canvas.toDataURL("image/png");
@@ -363,10 +301,30 @@ async function exportElementToPDF(element, filename, secondElement = null) {
     }
 
     pdf.save(filename);
+  } catch (error) {
+    console.error("Ошибка при создании PDF:", error);
+    alert("Не удалось создать PDF. Попробуй ещё раз.");
   } finally {
     document.body.classList.remove("pdf-capture");
   }
 }
+
+async function downloadWheelPDF() {
+  const wheelCard = document.querySelector(".balance-visual-card");
+  await exportElementToPDF(wheelCard, "putevoditel-koleso-balansa.pdf");
+}
+
+async function downloadFullBalancePDF() {
+  const wheelCard = document.querySelector(".balance-visual-card");
+  const notesCard = document.querySelector(".session-note-card");
+  await exportElementToPDF(wheelCard, "putevoditel-polnyj-rezultat-balansa.pdf", notesCard);
+}
+
+async function downloadNotesPDF() {
+  const notesCard = document.querySelector(".session-note-card");
+  await exportElementToPDF(notesCard, "putevoditel-zametki-k-sessii.pdf");
+}
+
 function resetBalance() {
   balanceCategories.forEach((item, index) => {
     item.value = initialBalanceValues[index];
@@ -378,9 +336,9 @@ function resetBalance() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-downloadSvgBtn.addEventListener("click", downloadSVG);
-downloadTxtBtn.addEventListener("click", () => downloadTXT("putevoditel-koleso-balansa.txt"));
-downloadNotesBtn.addEventListener("click", () => downloadTXT("putevoditel-zametki-k-sessii.txt"));
+downloadSvgBtn.addEventListener("click", downloadWheelPDF);
+downloadTxtBtn.addEventListener("click", downloadFullBalancePDF);
+downloadNotesBtn.addEventListener("click", downloadNotesPDF);
 resetBalanceBtn.addEventListener("click", resetBalance);
 
 renderControls();
