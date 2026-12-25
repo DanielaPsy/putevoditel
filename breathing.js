@@ -3,34 +3,34 @@ const breathingModes = {
     title: "Мягкое дыхание 4–6",
     description: "Спокойный ритм с более длинным выдохом помогает мягко снижать напряжение.",
     sequence: [
-      { name: "Вдох", helper: "Мягко наполняй дыхание.", duration: 4, from: 0.92, to: 1.16, tone: "inhale" },
-      { name: "Выдох", helper: "Плавно отпускай напряжение.", duration: 6, from: 1.16, to: 0.90, tone: "exhale" }
+      { name: "Вдох", helper: "Мягко наполняйте дыхание.", duration: 4, from: 0.92, to: 1.16, tone: "inhale" },
+      { name: "Выдох", helper: "Плавно отпускайте напряжение.", duration: 6, from: 1.16, to: 0.90, tone: "exhale" }
     ]
   },
   balance44: {
     title: "Ровное дыхание 4–4",
     description: "Стабильный ритм помогает выровнять внутреннее состояние и вернуть ощущение опоры.",
     sequence: [
-      { name: "Вдох", helper: "Вдохни ровно и спокойно.", duration: 4, from: 0.92, to: 1.14, tone: "inhale" },
-      { name: "Выдох", helper: "Выдыхай спокойно и мягко.", duration: 4, from: 1.14, to: 0.92, tone: "exhale" }
+      { name: "Вдох", helper: "Вдохните ровно и спокойно.", duration: 4, from: 0.92, to: 1.14, tone: "inhale" },
+      { name: "Выдох", helper: "Выдыхайте спокойно и мягко.", duration: 4, from: 1.14, to: 0.92, tone: "exhale" }
     ]
   },
   box4444: {
     title: "Квадрат 4–4–4–4",
     description: "Ритм с паузами помогает собраться, замедлиться и вернуть ясность.",
     sequence: [
-      { name: "Вдох", helper: "Медленно вдохни.", duration: 4, from: 0.92, to: 1.14, tone: "inhale" },
-      { name: "Пауза", helper: "Сохрани мягкую неподвижность.", duration: 4, from: 1.14, to: 1.14, tone: "hold" },
-      { name: "Выдох", helper: "Плавно отпусти воздух.", duration: 4, from: 1.14, to: 0.92, tone: "exhale" },
-      { name: "Пауза", helper: "Ненадолго остановись.", duration: 4, from: 0.92, to: 0.92, tone: "hold" }
+      { name: "Вдох", helper: "Медленно вдохните.", duration: 4, from: 0.92, to: 1.14, tone: "inhale" },
+      { name: "Пауза", helper: "Сохраните мягкую неподвижность.", duration: 4, from: 1.14, to: 1.14, tone: "hold" },
+      { name: "Выдох", helper: "Плавно отпустите воздух.", duration: 4, from: 1.14, to: 0.92, tone: "exhale" },
+      { name: "Пауза", helper: "Ненадолго остановитесь.", duration: 4, from: 0.92, to: 0.92, tone: "hold" }
     ]
   },
   deep55: {
     title: "Глубокое дыхание 5–5",
     description: "Ровный более глубокий ритм подходит для мягкой стабилизации и восстановления контакта с телом.",
     sequence: [
-      { name: "Вдох", helper: "Дыши глубже, но без усилия.", duration: 5, from: 0.92, to: 1.18, tone: "inhale" },
-      { name: "Выдох", helper: "Отпускай воздух плавно.", duration: 5, from: 1.18, to: 0.90, tone: "exhale" }
+      { name: "Вдох", helper: "Дышите глубже, но без усилия.", duration: 5, from: 0.92, to: 1.18, tone: "inhale" },
+      { name: "Выдох", helper: "Отпускайте воздух плавно.", duration: 5, from: 1.18, to: 0.90, tone: "exhale" }
     ]
   }
 };
@@ -58,6 +58,7 @@ const resetBtn = document.getElementById("resetBtn");
 const completeMessage = document.getElementById("completeMessage");
 const modeButtons = document.getElementById("modeButtons");
 const durationButtons = document.getElementById("durationButtons");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const state = {
   modeKey: "calm46",
@@ -128,9 +129,9 @@ function applyTone(tone) {
 
 function setIdleState() {
   phaseLabelEl.textContent = "Готово к началу";
-  phaseCountEl.textContent = "Сделай мягкий вдох";
-  phaseHelperEl.textContent = "Нажми на круг или кнопку «Старт», чтобы начать практику.";
-  breathOrb.style.transform = "scale(0.94)";
+  phaseCountEl.textContent = "Сделайте мягкий вдох";
+  phaseHelperEl.textContent = "Нажмите на круг или кнопку «Старт», чтобы начать практику.";
+  breathOrb.style.transform = prefersReducedMotion ? "scale(1)" : "scale(0.94)";
   applyTone("calm");
   setOrbLabel("Старт");
 }
@@ -158,7 +159,7 @@ function completeSession() {
   remainingTimeEl.textContent = "00:00";
   phaseLabelEl.textContent = "Практика завершена";
   phaseCountEl.textContent = "Можно сделать паузу";
-  phaseHelperEl.textContent = "Побудь ещё немного в этом состоянии и заметь, что изменилось.";
+  phaseHelperEl.textContent = "Побудьте ещё немного в этом состоянии и заметьте, что изменилось.";
   breathOrb.style.transform = "scale(0.98)";
   applyTone("calm");
   completeMessage.classList.remove("hidden");
@@ -204,7 +205,7 @@ function animate(now) {
   const progress = Math.min(phaseElapsedMs / phaseDurationMs, 1);
   const eased = easeInOutSine(progress);
   const scale = phase.from + (phase.to - phase.from) * eased;
-  breathOrb.style.transform = `scale(${scale})`;
+  breathOrb.style.transform = prefersReducedMotion ? "scale(1)" : `scale(${scale})`;
 
   state.rafId = requestAnimationFrame(animate);
 }
@@ -249,7 +250,7 @@ function pauseBreathing() {
   stopAnimationLoop();
   phaseLabelEl.textContent = "Пауза";
   phaseCountEl.textContent = "Можно передохнуть";
-  phaseHelperEl.textContent = "Когда будешь готов(а), нажми на круг или кнопку «Продолжить».";
+  phaseHelperEl.textContent = "Когда будете готовы, нажмите на круг или кнопку «Продолжить».";
   applyTone("hold");
   setOrbLabel("Продолжить");
 }
@@ -317,3 +318,10 @@ breathOrbButton.addEventListener("click", toggleOrbAction);
 
 updateStaticTexts();
 setIdleState();
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && state.running && !state.paused) {
+    pauseBreathing();
+    phaseHelperEl.textContent = "Практика поставлена на паузу, потому что вкладка стала неактивной.";
+  }
+});
