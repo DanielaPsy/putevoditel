@@ -206,7 +206,7 @@ function showAffirmation(themeKey) {
   themeBadge.textContent = themeData.name;
   affirmationQuote.textContent = currentAffirmation;
   affirmationHelper.textContent =
-    "Сделай паузу, прочитай эту фразу медленно и заметь, как она отзывается в теле, мыслях и настроении.";
+    "Сделайте паузу, прочитайте эту фразу медленно и заметьте, как она отзывается в теле, мыслях и настроении.";
 
   applyThemeVisual(themeKey);
   vibrateSoft();
@@ -224,7 +224,7 @@ themesGrid.addEventListener("click", (event) => {
 
 newAffirmationBtn.addEventListener("click", () => {
   if (!currentTheme) {
-    alert("Сначала выбери тему, чтобы получить послание.");
+    alert("Сначала выберите тему, чтобы получить послание.");
     return;
   }
   showAffirmation(currentTheme);
@@ -232,7 +232,7 @@ newAffirmationBtn.addEventListener("click", () => {
 
 copyAffirmationBtn.addEventListener("click", async () => {
   if (!currentAffirmation) {
-    alert("Сначала выбери тему и получи аффирмацию.");
+    alert("Сначала выберите тему и получите аффирмацию.");
     return;
   }
 
@@ -242,7 +242,7 @@ copyAffirmationBtn.addEventListener("click", async () => {
 
 ${currentAffirmation}
 
-Создатель «Путеводителя» — психолог Даниэла Шандлоренко
+Психолог Даниэла Шандлоренко
 Разработка сайта — Любовь Зимина`;
 
   try {
@@ -253,12 +253,46 @@ ${currentAffirmation}
       copyAffirmationBtn.textContent = "Скопировать текст";
     }, 1600);
   } catch (error) {
-    alert("Не удалось автоматически скопировать текст. Попробуй ещё раз.");
+    alert("Не удалось автоматически скопировать текст. Попробуйте ещё раз.");
   }
 });
+
+async function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[src="${src}"]`);
+    if (existing) {
+      if (existing.dataset.loaded === "true") {
+        resolve();
+        return;
+      }
+      existing.addEventListener("load", () => resolve(), { once: true });
+      existing.addEventListener("error", () => reject(new Error(`Не удалось загрузить ${src}`)), { once: true });
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.addEventListener("load", () => {
+      script.dataset.loaded = "true";
+      resolve();
+    }, { once: true });
+    script.addEventListener("error", () => reject(new Error(`Не удалось загрузить ${src}`)), { once: true });
+    document.head.appendChild(script);
+  });
+}
+
+async function ensurePdfLibraries() {
+  if (window.html2canvas && window.jspdf) return;
+
+  await loadScript("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js");
+  await loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js");
+}
+
 async function exportElementToPDF(element, filename) {
   if (!element) return;
 
+  await ensurePdfLibraries();
   const { jsPDF } = window.jspdf;
 
   document.body.classList.add("pdf-capture");
@@ -267,7 +301,8 @@ async function exportElementToPDF(element, filename) {
     const canvas = await html2canvas(element, {
       scale: 2,
       useCORS: true,
-      backgroundColor: "#fcfaf8"
+      backgroundColor: "#fcfaf8",
+      scrollY: -window.scrollY
     });
 
     const imgData = canvas.toDataURL("image/png");
@@ -292,9 +327,10 @@ async function exportElementToPDF(element, filename) {
     document.body.classList.remove("pdf-capture");
   }
 }
+
 downloadAffirmationBtn.addEventListener("click", async () => {
   if (!currentAffirmation) {
-    alert("Сначала выбери тему и получи аффирмацию.");
+    alert("Сначала выберите тему и получите аффирмацию.");
     return;
   }
 
