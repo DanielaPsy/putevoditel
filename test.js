@@ -22,12 +22,12 @@ const questions = [
   { text: "Мне сложно принимать решения, даже небольшие, потому что я сомневаюсь в себе.", category: "uncertainty", label: "Неопределённость" },
   { text: "Я часто зависаю между вариантами и откладываю выбор.", category: "uncertainty", label: "Неопределённость" },
   { text: "Сейчас мне особенно не хватает ясности и внутренней опоры.", category: "uncertainty", label: "Неопределённость" },
-  { text: "Я боюсь ошибиться, поэтому мне трудно двигаться дальше.", category: "uncertainty", label: "Неопределённость" },
+  { text: "Мне хочется поговорить о моей проблеме с психологом.", category: "support", label: "Потребность в поддержке" },
 
   { text: "Сейчас мне особенно нужна мягкость, поддержка и разрешение замедлиться.", category: "support", label: "Потребность в поддержке" },
-  { text: "Мне важнее не 'собраться любой ценой', а обойтись с собой бережнее.", category: "support", label: "Потребность в поддержке" },
+  { text: "Мне важнее не «собраться любой ценой», а обойтись с собой бережнее.", category: "support", label: "Потребность в поддержке" },
   { text: "Я чувствую, что одна небольшая практика могла бы меня заметно поддержать.", category: "support", label: "Потребность в поддержке" },
-  { text: "Мне хочется поговорить о моей проблеме с психологом.", category: "support", label: "Потребность в поддержке" }
+  { text: "Мне хочется лучше понять своё состояние перед встречей с психологом или важным разговором.", category: "support", label: "Потребность в поддержке" }
 ];
 
 const answers = [
@@ -42,78 +42,84 @@ const resultsMap = {
   anxiety: {
     title: "Сейчас более заметно тревожное напряжение",
     description:
-      "Похоже, внутри накопилось напряжение, ожидание и желание всё удержать под контролем. Сейчас тебе может быть особенно важно не усиливать внутреннее давление, а возвращать ощущение безопасности и опоры шаг за шагом.",
+      "Похоже, внутри накопилось напряжение, ожидание и желание всё удержать под контролем. Сейчас вам может быть особенно важно не усиливать внутреннее давление, а возвращать ощущение безопасности и опоры шаг за шагом.",
     focus:
       "Фокус внимания: снизить внутреннюю интенсивность, дать телу сигнал безопасности и сократить количество одновременных переживаний.",
     practiceTitle: "Практика: дыхание 4–6",
     practiceText:
-      "Сделай вдох на 4 счёта и мягкий выдох на 6. Повтори 8–10 циклов. Не нужно дышать идеально — достаточно просто сделать выдох чуть длиннее вдоха.",
-    secondPractice: "Дополнительно: назови 3 вещи, которые ты видишь вокруг, 2 звука, которые слышишь, и 1 телесное ощущение прямо сейчас.",
+      "Сделайте вдох на 4 счёта и мягкий выдох на 6. Повторите 8–10 циклов. Не нужно дышать идеально — достаточно просто сделать выдох чуть длиннее вдоха.",
+    secondPractice:
+      "Дополнительно: назовите 3 вещи, которые вы видите вокруг, 2 звука, которые слышите, и 1 телесное ощущение прямо сейчас.",
     reflection:
       "Вопрос к размышлению: что именно я сейчас пытаюсь удержать слишком сильно?"
   },
   overload: {
     title: "Сейчас более заметен перегруз",
     description:
-      "Возможно, в твоей системе слишком много задач, мыслей, ожиданий или незавершённостей одновременно. В такие периоды важно не требовать от себя всего сразу, а сузить фокус до одного следующего шага.",
+      "Возможно, в вашей системе слишком много задач, мыслей, ожиданий или незавершённостей одновременно. В такие периоды важно не требовать от себя всего сразу, а сузить фокус до одного следующего шага.",
     focus:
       "Фокус внимания: разгрузить голову, уменьшить объём одновременных задач и вернуть ощущение управляемости.",
     practiceTitle: "Практика: один следующий шаг",
     practiceText:
-      "Спроси себя: какой один небольшой шаг я могу сделать в ближайшие 10–15 минут? Запиши только его. Не весь план — только ближайшее действие.",
-    secondPractice: "Дополнительно: выпиши всё, что крутится в голове, в список и отметь одно действительно важное на сегодня.",
+      "Спросите себя: какой один небольшой шаг я могу сделать в ближайшие 10–15 минут? Запишите только его. Не весь план — только ближайшее действие.",
+    secondPractice:
+      "Дополнительно: выпишите всё, что крутится в голове, в список и отметьте одно действительно важное на сегодня.",
     reflection:
       "Вопрос к размышлению: что сейчас правда важно, а что можно временно отпустить?"
   },
   exhaustion: {
     title: "Сейчас более заметно истощение",
     description:
-      "Похоже, твоей системе сейчас нужнее не мобилизация, а восстановление. Возможно, накопившаяся усталость уже стала фоном, и потому важно не давить на себя ещё сильнее, а замечать реальные потребности тела и психики.",
+      "Похоже, вашей системе сейчас нужнее не мобилизация, а восстановление. Возможно, накопившаяся усталость уже стала фоном, и потому важно не давить на себя ещё сильнее, а замечать реальные потребности тела и психики.",
     focus:
       "Фокус внимания: восстановление, снижение требований к себе и возвращение минимального ресурса маленькими действиями.",
     practiceTitle: "Практика: пауза на восстановление",
     practiceText:
-      "Остановись и ответь на вопрос: что реально может поддержать меня в ближайшие 15 минут? Вода, еда, плед, тишина, воздух, короткий отдых, отказ от лишнего — выбери одно и сделай это.",
-    secondPractice: "Дополнительно: убери из сегодняшнего дня одно необязательное действие.",
+      "Остановитесь и ответьте на вопрос: что реально может поддержать меня в ближайшие 15 минут? Вода, еда, плед, тишина, воздух, короткий отдых, отказ от лишнего — выберите одно и сделайте это.",
+    secondPractice:
+      "Дополнительно: уберите из сегодняшнего дня одно необязательное действие.",
     reflection:
       "Вопрос к размышлению: в чём я нуждаюсь больше — в усилии или в восстановлении?"
   },
   self_contact: {
     title: "Сейчас особенно важен контакт с собой",
     description:
-      "Похоже, внутри есть чувства, мысли или потребности, которым пока не хватает места. Возможно, сейчас тебе полезнее не спешить с решениями, а сначала услышать себя немного яснее.",
+      "Похоже, внутри есть чувства, мысли или потребности, которым пока не хватает места. Возможно, сейчас вам полезнее не спешить с решениями, а сначала услышать себя немного яснее.",
     focus:
       "Фокус внимания: замедление, называние чувств и возвращение себе внутреннего пространства.",
     practiceTitle: "Практика: свободное письмо 5 минут",
     practiceText:
-      "Поставь таймер на 5 минут и пиши без редактирования всё, что приходит в голову, начиная с фразы: «Сейчас со мной происходит…».",
-    secondPractice: "Дополнительно: заверши фразу «Если честно, мне сейчас очень важно…».",
+      "Поставьте таймер на 5 минут и пишите без редактирования всё, что приходит в голову, начиная с фразы: «Сейчас со мной происходит…».",
+    secondPractice:
+      "Дополнительно: завершите фразу «Если честно, мне сейчас очень важно…».",
     reflection:
       "Вопрос к размышлению: что во мне давно просится быть замеченным и названным?"
   },
   uncertainty: {
     title: "Сейчас более заметна неопределённость",
     description:
-      "Возможно, тебе сейчас сложно выбирать направление, принимать решения или доверять себе в выборе. Такое состояние часто требует не резкости, а прояснения: что важно, что реально и на что можно опереться уже сейчас.",
+      "Возможно, вам сейчас сложно выбирать направление, принимать решения или доверять себе в выборе. Такое состояние часто требует не резкости, а прояснения: что важно, что реально и на что можно опереться уже сейчас.",
     focus:
       "Фокус внимания: уменьшить хаос выбора, вернуть себе чувство внутреннего компаса и опереться на ценности.",
     practiceTitle: "Практика: три опоры выбора",
     practiceText:
-      "Запиши три пункта: 1) что для меня сейчас важно, 2) что реально в моих силах, 3) какой самый бережный следующий шаг возможен сегодня.",
-    secondPractice: "Дополнительно: убери из рассмотрения хотя бы один вариант, который тебя только перегружает.",
+      "Запишите три пункта: 1) что для меня сейчас важно, 2) что реально в моих силах, 3) какой самый бережный следующий шаг возможен сегодня.",
+    secondPractice:
+      "Дополнительно: уберите из рассмотрения хотя бы один вариант, который вас только перегружает.",
     reflection:
       "Вопрос к размышлению: какой выбор был бы сейчас не идеальным, а достаточно хорошим?"
   },
   support: {
     title: "Сейчас особенно важны опора и бережность к себе",
     description:
-      "Похоже, ты уже замечаешь, что тебе нужна не только эффективность, но и более тёплое, внимательное отношение к себе. Это хорошая точка для маленьких, устойчивых шагов поддержки.",
+      "Похоже, вы уже замечаете, что вам нужна не только эффективность, но и более тёплое, внимательное отношение к себе. Это хорошая точка для маленьких, устойчивых шагов поддержки.",
     focus:
       "Фокус внимания: не усиливать внутреннюю критику, а искать живую и посильную форму поддержки на сегодня.",
     practiceTitle: "Практика: вопрос поддержки",
     practiceText:
-      "Остановись на минуту и спроси себя: «Что могло бы поддержать меня сегодня по-настоящему, а не формально?» Запиши первый честный ответ.",
-    secondPractice: "Дополнительно: сделай одно маленькое действие заботы о себе в ближайший час.",
+      "Остановитесь на минуту и спросите себя: «Что могло бы поддержать меня сегодня по-настоящему, а не формально?» Запишите первый честный ответ.",
+    secondPractice:
+      "Дополнительно: сделайте одно маленькое действие заботы о себе в ближайший час.",
     reflection:
       "Вопрос к размышлению: какая форма поддержки сейчас ощущается для меня живой и реальной?"
   }
@@ -142,7 +148,7 @@ totalQuestionsEl.textContent = questions.length;
 function updateProgress() {
   currentQuestionEl.textContent = Math.min(currentIndex + 1, questions.length);
   const answeredCount = selectedAnswers.filter((item) => item !== null).length;
-  const progress = Math.max(((answeredCount) / questions.length) * 100, ((currentIndex) / questions.length) * 100);
+  const progress = Math.max((answeredCount / questions.length) * 100, (currentIndex / questions.length) * 100);
   progressFill.style.width = `${progress}%`;
 }
 
@@ -153,46 +159,46 @@ function renderQuestion() {
   answersContainer.innerHTML = "";
 
   const answersToRender = currentIndex === 19
-  ? [
-      { value: 4, label: "Да" },
-      { value: 0, label: "Нет" },
-      { value: 2, label: "Не уверен(а)" }
-    ]
-  : answers;
+    ? [
+        { value: 4, label: "Да" },
+        { value: 0, label: "Нет" },
+        { value: 2, label: "Не уверен(а)" }
+      ]
+    : answers;
 
-answersToRender.forEach((answer) => {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "answer-card";
+  answersToRender.forEach((answer) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "answer-card";
 
-  if (selectedAnswers[currentIndex] === answer.value) {
-    button.classList.add("selected");
-  }
+    if (selectedAnswers[currentIndex] === answer.value) {
+      button.classList.add("selected");
+    }
 
-  button.innerHTML = `
-    <span class="answer-dot"></span>
-    <span class="answer-text">${answer.label}</span>
-  `;
+    button.innerHTML = `
+      <span class="answer-dot"></span>
+      <span class="answer-text">${answer.label}</span>
+    `;
 
-  button.addEventListener("click", () => {
-    selectedAnswers[currentIndex] = answer.value;
-    renderQuestion();
-    updateProgress();
+    button.addEventListener("click", () => {
+      selectedAnswers[currentIndex] = answer.value;
+      renderQuestion();
+      updateProgress();
 
-    setTimeout(() => {
-      if (currentIndex < questions.length - 1) {
-        currentIndex += 1;
-        renderQuestion();
-        updateProgress();
-        scrollToQuestion();
-      } else {
-        showResult();
-      }
-    }, 180);
+      setTimeout(() => {
+        if (currentIndex < questions.length - 1) {
+          currentIndex += 1;
+          renderQuestion();
+          updateProgress();
+          scrollToQuestion();
+        } else {
+          showResult();
+        }
+      }, 180);
+    });
+
+    answersContainer.appendChild(button);
   });
-
-  answersContainer.appendChild(button);
-});
 
   prevBtn.disabled = currentIndex === 0;
 }
@@ -270,7 +276,6 @@ function showResult() {
   `;
 
   resultActions.classList.remove("hidden");
-
   progressFill.style.width = "100%";
   currentQuestionEl.textContent = questions.length;
 
@@ -299,7 +304,7 @@ ${result.reflection}
 Важно:
 Этот результат не является диагнозом. Он предназначен только для мягкого самонаблюдения и подготовки к сессии.
 
-Создатель «Путеводителя» — психолог Даниэла Шандлоренко
+Психолог Даниэла Шандлоренко
 Сайт психолога: https://danielapsy.github.io/
 
 Разработка сайта — Любовь Зимина
@@ -325,8 +330,8 @@ function resetTest() {
   resultContent.innerHTML = `
     <h3>Здесь появится итог</h3>
     <p>
-      После последнего ответа ты увидишь бережное описание состояния,
-      подходящую практику, фокус внимания и сможешь сохранить результат себе.
+      После последнего ответа вы увидите бережное описание состояния,
+      подходящую практику, фокус внимания и сможете скачать результат в PDF.
     </p>
   `;
   renderQuestion();
@@ -334,9 +339,79 @@ function resetTest() {
   scrollToQuestion();
 }
 
+async function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[src="${src}"]`);
+    if (existing) {
+      if (existing.dataset.loaded === "true") {
+        resolve();
+        return;
+      }
+      existing.addEventListener("load", () => resolve(), { once: true });
+      existing.addEventListener("error", () => reject(new Error(`Не удалось загрузить ${src}`)), { once: true });
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.addEventListener("load", () => {
+      script.dataset.loaded = "true";
+      resolve();
+    }, { once: true });
+    script.addEventListener("error", () => reject(new Error(`Не удалось загрузить ${src}`)), { once: true });
+    document.head.appendChild(script);
+  });
+}
+
+async function ensurePdfLibraries() {
+  if (window.html2canvas && window.jspdf) return;
+  await loadScript("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js");
+  await loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js");
+}
+
+async function exportElementToPDF(element, filename) {
+  if (!element) return;
+
+  await ensurePdfLibraries();
+  const { jsPDF } = window.jspdf;
+
+  document.body.classList.add("pdf-capture");
+
+  try {
+    const canvas = await html2canvas(element, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#fcfaf8",
+      scrollY: -window.scrollY
+    });
+
+    const imgData = canvas.toDataURL("image/png");
+    const pdf = new jsPDF("p", "pt", "a4");
+
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+
+    const maxWidth = pageWidth - 40;
+    const maxHeight = pageHeight - 40;
+
+    const scale = Math.min(maxWidth / canvas.width, maxHeight / canvas.height);
+    const imgWidth = canvas.width * scale;
+    const imgHeight = canvas.height * scale;
+
+    const x = (pageWidth - imgWidth) / 2;
+    const y = (pageHeight - imgHeight) / 2;
+
+    pdf.addImage(imgData, "PNG", x, y, imgWidth, imgHeight);
+    pdf.save(filename);
+  } finally {
+    document.body.classList.remove("pdf-capture");
+  }
+}
+
 async function downloadResult() {
   if (!latestResultText) {
-    alert("Сначала заверши тест, чтобы сохранить результат.");
+    alert("Сначала завершите диагностику, чтобы сохранить результат.");
     return;
   }
 
@@ -351,46 +426,3 @@ downloadBtn.addEventListener("click", downloadResult);
 
 renderQuestion();
 updateProgress();
-async function exportElementToPDF(element, filename, secondElement = null) {
-  if (!element) return;
-
-  const { jsPDF } = window.jspdf;
-  const elements = secondElement ? [element, secondElement] : [element];
-
-  document.body.classList.add("pdf-capture");
-
-  try {
-    const pdf = new jsPDF("p", "pt", "a4");
-
-    for (let i = 0; i < elements.length; i++) {
-      const target = elements[i];
-
-      const canvas = await html2canvas(target, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: "#fcfaf8"
-      });
-
-      const imgData = canvas.toDataURL("image/png");
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-
-      const maxWidth = pageWidth - 40;
-      const maxHeight = pageHeight - 40;
-
-      const scale = Math.min(maxWidth / canvas.width, maxHeight / canvas.height);
-      const imgWidth = canvas.width * scale;
-      const imgHeight = canvas.height * scale;
-
-      const x = (pageWidth - imgWidth) / 2;
-      const y = (pageHeight - imgHeight) / 2;
-
-      if (i > 0) pdf.addPage();
-      pdf.addImage(imgData, "PNG", x, y, imgWidth, imgHeight);
-    }
-
-    pdf.save(filename);
-  } finally {
-    document.body.classList.remove("pdf-capture");
-  }
-}
