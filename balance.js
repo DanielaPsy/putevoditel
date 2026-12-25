@@ -229,7 +229,7 @@ function renderControls() {
       <div class="control-header">
         <div>
           <h3>${item.name}</h3>
-          <p>Оцени от 1 до 10, насколько эта сфера сейчас тебя удовлетворяет.</p>
+          <p>Оцените от 1 до 10, насколько эта сфера сейчас вас удовлетворяет.</p>
         </div>
         <div class="control-score" id="score-${index}">${item.value}</div>
       </div>
@@ -261,9 +261,42 @@ function renderControls() {
   });
 }
 
+async function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[src="${src}"]`);
+    if (existing) {
+      if (existing.dataset.loaded === "true") {
+        resolve();
+        return;
+      }
+      existing.addEventListener("load", () => resolve(), { once: true });
+      existing.addEventListener("error", () => reject(new Error(`Не удалось загрузить ${src}`)), { once: true });
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.addEventListener("load", () => {
+      script.dataset.loaded = "true";
+      resolve();
+    }, { once: true });
+    script.addEventListener("error", () => reject(new Error(`Не удалось загрузить ${src}`)), { once: true });
+    document.head.appendChild(script);
+  });
+}
+
+async function ensurePdfLibraries() {
+  if (window.html2canvas && window.jspdf) return;
+
+  await loadScript("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js");
+  await loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js");
+}
+
 async function exportElementToPDF(element, filename, secondElement = null) {
   if (!element) return;
 
+  await ensurePdfLibraries();
   const { jsPDF } = window.jspdf;
   const elements = secondElement ? [element, secondElement] : [element];
 
@@ -303,7 +336,7 @@ async function exportElementToPDF(element, filename, secondElement = null) {
     pdf.save(filename);
   } catch (error) {
     console.error("Ошибка при создании PDF:", error);
-    alert("Не удалось создать PDF. Попробуй ещё раз.");
+    alert("Не удалось создать PDF. Попробуйте ещё раз.");
   } finally {
     document.body.classList.remove("pdf-capture");
   }
