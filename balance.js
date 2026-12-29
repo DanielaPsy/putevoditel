@@ -23,12 +23,18 @@ const downloadTxtBtn = document.getElementById("downloadTxtBtn");
 const downloadNotesBtn = document.getElementById("downloadNotesBtn");
 const resetBalanceBtn = document.getElementById("resetBalanceBtn");
 
+let activeDragIndex = null;
+
 function polarPoint(cx, cy, radius, angleDeg) {
   const angleRad = (angleDeg - 90) * Math.PI / 180;
   return {
     x: cx + radius * Math.cos(angleRad),
     y: cy + radius * Math.sin(angleRad)
   };
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
 }
 
 function getPolygonPoints(radius, cx, cy) {
@@ -110,11 +116,20 @@ function buildWheelSVG() {
     `;
   }).join("");
 
-  const dots = balanceCategories.map((item, index) => {
+  const handles = balanceCategories.map((item, index) => {
     const angle = (360 / balanceCategories.length) * index;
     const radius = (item.value / 10) * maxRadius;
     const point = polarPoint(cx, cy, radius, angle);
+
     return `
+      <circle
+        cx="${point.x}"
+        cy="${point.y}"
+        r="18"
+        fill="transparent"
+        data-handle-index="${index}"
+        style="cursor: grab;"
+      />
       <circle
         cx="${point.x}"
         cy="${point.y}"
@@ -123,6 +138,8 @@ function buildWheelSVG() {
         stroke="#fcfaf8"
         stroke-width="3"
         filter="url(#glow)"
+        data-handle-index="${index}"
+        style="cursor: grab;"
       />
     `;
   }).join("");
@@ -145,7 +162,14 @@ function buildWheelSVG() {
   const shapePoints = getShapePoints(cx, cy, maxRadius);
 
   return `
-    <svg id="balanceSvg" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Колесо баланса">
+    <svg
+      id="balanceSvg"
+      viewBox="0 0 ${size} ${size}"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Колесо баланса"
+      style="touch-action:none; user-select:none;"
+    >
       <defs>
         <radialGradient id="centerGlow" cx="50%" cy="50%" r="60%">
           <stop offset="0%" stop-color="rgba(197,184,215,0.30)" />
@@ -179,7 +203,7 @@ function buildWheelSVG() {
         stroke-width="2.2"
       />
 
-      ${dots}
+      ${handles}
       ${labels}
       ${scoreMarks}
 
@@ -208,12 +232,6 @@ function updateSummary() {
   lowestCategory.textContent = `${sorted[sorted.length - 1].name} — ${sorted[sorted.length - 1].value}/10`;
 }
 
-function renderWheel() {
-  wheelStage.innerHTML = buildWheelSVG();
-  buildLegend();
-  updateSummary();
-}
-
 function createCells(count, activeCount, color) {
   return Array.from({ length: count }, (_, index) => `
     <span
@@ -221,6 +239,17 @@ function createCells(count, activeCount, color) {
       style="${index < activeCount ? `background:${color}; border-color:${color};` : ""}"
     ></span>
   `).join("");
+}
+
+function syncControlValue(index) {
+  const item = balanceCategories[index];
+  const score = document.getElementById(`score-${index}`);
+  const cells = document.getElementById(`cells-${index}`);
+  const range = document.getElementById(`range-${index}`);
+
+  if (score) score.textContent = item.value;
+  if (cells) cells.innerHTML = createCells(10, item.value, item.color);
+  if (range) range.value = item.value;
 }
 
 function renderControls() {
@@ -254,11 +283,81 @@ function renderControls() {
     const range = document.getElementById(`range-${index}`);
     range.addEventListener("input", (event) => {
       item.value = Number(event.target.value);
-      document.getElementById(`score-${index}`).textContent = item.value;
-      document.getElementById(`cells-${index}`).innerHTML = createCells(10, item.value, item.color);
+      syncControlValue(index);
       renderWheel();
     });
   });
+}
+
+function getSvgPoint(event, svg) {
+  const point = svg.createSVGPoint();
+  point.x = event.clientX;
+  point.y = event.clientY;
+  return point.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+function updateValueFromPointer(event, index) {
+  const svg = document.getElementById("balanceSvg");
+  if (!svg) return;
+
+  const cx = 280;
+  const cy = 280;
+  const maxRadius = 175;
+  const angle = (360 / balanceCategories.length) * index;
+  const point = getSvgPoint(event, svg);
+
+  const vectorX = point.x - cx;
+  const vectorY = point.y - cy;
+
+  const axisAngleRad = (angle - 90) * Math.PI / 180;
+  const axisX = Math.cos(axisAngleRad);
+  const axisY = Math.sin(axisAngleRad);
+
+  const projection = vectorX * axisX + vectorY * axisY;
+  const normalized = clamp(projection / maxRadius, 0.1, 1);
+  const value = clamp(Math.round(normalized * 10), 1, 10);
+
+  balanceCategories[index].value = value;
+  syncControlValue(index);
+  renderWheel();
+}
+
+function attachWheelDrag() {
+  const svg = document.getElementById("balanceSvg");
+  if (!svg) return;
+
+  svg.querySelectorAll("[data-handle-index]").forEach((handle) => {
+    handle.addEventListener("pointerdown", (event) => {
+      const index = Number(handle.getAttribute("data-handle-index"));
+      activeDragIndex = index;
+      handle.setPointerCapture?.(event.pointerId);
+      updateValueFromPointer(event, index);
+    });
+  });
+
+  svg.addEventListener("pointermove", (event) => {
+    if (activeDragIndex === null) return;
+    updateValueFromPointer(event, activeDragIndex);
+  });
+
+  const stopDrag = () => {
+    activeDragIndex = null;
+  };
+
+  svg.addEventListener("pointerup", stopDrag);
+  svg.addEventListener("pointercancel", stopDrag);
+  svg.addEventListener("pointerleave", (event) => {
+    if (event.buttons === 0) stopDrag();
+  });
+
+  window.addEventListener("pointerup", stopDrag);
+}
+
+function renderWheel() {
+  wheelStage.innerHTML = buildWheelSVG();
+  buildLegend();
+  updateSummary();
+  attachWheelDrag();
 }
 
 async function loadScript(src) {
