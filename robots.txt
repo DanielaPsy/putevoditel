@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danielapsy.github.io/putevoditel/sitemap.xml
