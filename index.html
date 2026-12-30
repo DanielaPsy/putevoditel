@@ -6,145 +6,490 @@
   <title>Путеводитель — выберите, с чего начать</title>
   <meta
     name="description"
-    content="Путеводитель — бережное пространство. Выберите раздел: для клиентов или для психологов и коучей."
+    content="Путеводитель — бережные инструменты для самонаблюдения, мягкой поддержки между встречами и профессиональной практики."
   />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="style-v3.css" />
-  <link rel="canonical" href="https://danielapsy.github.io/putevoditel/" />
+  <link rel="canonical" href="https://danielapsy.github.io/putevoditel/index.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="ru_RU" />
-  <meta property="og:site_name" content="Путеводитель" />
-  <meta property="og:url" content="https://danielapsy.github.io/putevoditel/" />
   <meta property="og:title" content="Путеводитель — выберите, с чего начать" />
-  <meta property="og:description" content="Путеводитель — бережное пространство. Выберите раздел: для клиентов или для психологов и коучей." />
-  <meta property="og:image" content="https://danielapsy.github.io/putevoditel/preview.png" />
+  <meta property="og:description" content="Для себя и для практики: бережные инструменты, диагностика, колесо баланса, дыхание, аффирмации, МАК, интервизии и обучение." />
+  <meta property="og:url" content="https://danielapsy.github.io/putevoditel/index.html" />
+  <meta property="og:image" content="https://danielapsy.github.io/putevoditel/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="crug.png" />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .page-shell {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .compact-main .section {
+      padding: 52px 0;
+    }
+
+    .compact-main .page-hero {
+      padding: 34px 0 10px;
+    }
+
+    .floating-mak-card {
+      position: absolute;
+      width: 110px;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      opacity: 0.2;
+      pointer-events: none;
+      box-shadow: 0 18px 40px rgba(71, 58, 70, 0.16);
+      z-index: 1;
+      transform: translate3d(0, 0, 0) rotate(var(--rotate));
+      will-change: transform, opacity;
+    }
+
+    .floating-mak-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .float-card-1 { top: 120px; right: 4%; --rotate: 10deg; }
+    .float-card-2 { top: 520px; left: 3%; --rotate: -12deg; }
+    .float-card-3 { top: 980px; right: 6%; --rotate: 8deg; }
+    .float-card-4 { top: 1480px; left: 5%; --rotate: -10deg; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px) scale(0.985);
+      transition:
+        opacity 0.9s cubic-bezier(.2,.7,.2,1),
+        transform 0.9s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .hero-choice {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .choice-side,
+    .choice-card,
+    .trust-strip {
+      position: relative;
+      z-index: 2;
+    }
+
+    .choice-side,
+    .choice-card {
+      background: rgba(252, 250, 248, 0.9);
+      border: 1px solid rgba(111, 98, 104, 0.1);
+      border-radius: 28px;
+      box-shadow: 0 18px 42px rgba(111, 98, 104, 0.08);
+      padding: 28px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .choice-side h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      line-height: 1.04;
+      color: #3f353b;
+      letter-spacing: -0.04em;
+    }
+
+    .choice-lead {
+      margin: 0;
+      color: #61565d;
+      font-size: 1.06rem;
+      max-width: 680px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .choice-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      transition:
+        transform 0.28s ease,
+        box-shadow 0.28s ease,
+        border-color 0.28s ease;
+    }
+
+    .choice-card ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: #73686f;
+      display: grid;
+      gap: 8px;
+    }
+
+    .choice-card p {
+      color: #6e626a;
+      margin: 0;
+    }
+
+    .choice-card .card-action {
+      margin-top: auto;
+      padding-top: 18px;
+    }
+
+    .choice-badge {
+      margin: 0 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #887d84;
+    }
+
+    .trust-strip {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(197,184,215,0.12), rgba(229,216,200,0.12));
+      border: 1px solid rgba(111,98,104,0.08);
+      color: #6b6067;
+      font-size: 0.95rem;
+    }
+
+    .mini-section-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .mini-note-card {
+      background: rgba(252, 250, 248, 0.88);
+      border: 1px solid rgba(111,98,104,0.09);
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(111,98,104,0.07);
+      padding: 20px;
+    }
+
+    .mini-note-card h3 {
+      margin: 0 0 8px;
+      color: #40363c;
+    }
+
+    .mini-note-card p {
+      margin: 0;
+      color: #70656c;
+    }
+
+    [data-tilt] {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      [data-tilt]:hover {
+        box-shadow: 0 28px 54px rgba(111, 98, 104, 0.14);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .hero-choice,
+      .choice-grid,
+      .mini-section-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .floating-mak-card {
+        width: 88px;
+        opacity: 0.14;
+      }
+
+      .float-card-3,
+      .float-card-4 {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .compact-main .section {
+        padding: 40px 0;
+      }
+
+      .compact-main .page-hero {
+        padding: 24px 0 8px;
+      }
+
+      .choice-side,
+      .choice-card {
+        padding: 20px 16px;
+        border-radius: 24px;
+      }
+
+      .choice-side h1 {
+        font-size: 2.1rem;
+      }
+
+      .floating-mak-card {
+        width: 70px;
+        opacity: 0.1;
+      }
+
+      .float-card-2 {
+        top: 620px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .floating-mak-card,
+      .reveal,
+      [data-tilt] {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+      }
+    }
+  </style>
 </head>
-<body class="choice-page">
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="logo">
-        <img src="logo.png" alt="Логотип Путеводителя" class="logo-image" />
-        <span>Путеводитель</span>
-      </a>
-
-      <nav class="nav" aria-label="Основная навигация">
-        <a href="clients.html">Для себя</a>
-        <a href="psychologists.html">Для психологов и коучей</a>
-      </nav>
+<body>
+  <div class="page-shell compact-main">
+    <div class="floating-mak-card float-card-1" data-float="0.18">
+      <img src="mak-card-1.jpg" alt="" />
     </div>
-  </header>
+    <div class="floating-mak-card float-card-2" data-float="0.12">
+      <img src="mak-card-2.jpg" alt="" />
+    </div>
+    <div class="floating-mak-card float-card-3" data-float="0.16">
+      <img src="mak-card-3.jpg" alt="" />
+    </div>
+    <div class="floating-mak-card float-card-4" data-float="0.14">
+      <img src="mak-card-4.jpg" alt="" />
+    </div>
 
-  <main>
-    <section class="choice-hero">
-      <div class="choice-decor choice-decor-1" aria-hidden="true"></div>
-      <div class="choice-decor choice-decor-2" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="container header-inner header-inner-main">
+        <a href="index.html" class="logo">
+          <img src="logo.png" alt="Логотип Путеводителя" class="logo-image" />
+          <span>Путеводитель</span>
+        </a>
 
-      <div class="container">
-        <div class="choice-head">
-          <p class="eyebrow">бережное пространство</p>
-          <h1>Путеводитель</h1>
-          <p class="choice-lead">
-            Бережные инструменты для самонаблюдения и мягкой поддержки.
-            Выберите, кто вы, — и я покажу, что здесь есть для вас.
+        <nav class="nav">
+          <a href="clients.html">Для себя</a>
+          <a href="psychologists.html">Для психологов и коучей</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="hero-choice">
+            <div class="choice-side reveal">
+              <p class="section-label">бережное пространство между встречами</p>
+              <h1>Путеводитель</h1>
+              <p class="choice-lead">
+                Бережные инструменты для самонаблюдения и мягкой поддержки между встречами.
+                Выберите, кто вы, — и я покажу, что здесь есть для вас.
+              </p>
+
+              <div class="trust-strip reveal">
+                Сайт бесплатный. Ничего не собирает и не сохраняет:
+                всё работает только в вашем браузере.
+              </div>
+            </div>
+
+            <div class="choice-grid">
+              <article class="choice-card reveal" data-tilt>
+                <p class="choice-badge">для себя</p>
+                <h2>Для себя</h2>
+                <p>
+                  Если хочется лучше понимать себя, подготовиться к сессии
+                  или бережно поддержать себя между встречами.
+                </p>
+                <ul>
+                  <li>Диагностика состояния</li>
+                  <li>Колесо баланса</li>
+                  <li>Аффирмация дня и дыхательные практики</li>
+                </ul>
+                <div class="card-action">
+                  <a class="button button-primary full-width" href="clients.html">
+                    Перейти в раздел
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="choice-card reveal" data-tilt>
+                <p class="choice-badge">для практики</p>
+                <h2>Для психологов и коучей</h2>
+                <p>
+                  Если хочется использовать бережные инструменты в работе с клиентами,
+                  прийти на интервизию, посмотреть демоконсультации или пройти обучение.
+                </p>
+                <ul>
+                  <li>Инструменты для практики</li>
+                  <li>Метафорические ассоциативные карты</li>
+                  <li>Интервизии, демоконсультации и обучение</li>
+                </ul>
+                <div class="card-action">
+                  <a class="button button-secondary full-width" href="psychologists.html">
+                    Перейти в раздел
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="mini-section-grid">
+            <article class="mini-note-card reveal" data-tilt>
+              <h3>Для себя</h3>
+              <p>
+                Чтобы заметить своё состояние, чуть лучше понять, что с вами происходит,
+                и принести это на сессию уже в более ясной форме.
+              </p>
+            </article>
+
+            <article class="mini-note-card reveal" data-tilt>
+              <h3>Для практики</h3>
+              <p>
+                Чтобы дать клиенту бережный инструмент между встречами или использовать
+                его вместе прямо во время консультации.
+              </p>
+            </article>
+
+            <article class="mini-note-card reveal" data-tilt>
+              <h3>Для опоры</h3>
+              <p>
+                Чтобы у сайта было ощущение не просто набора ссылок, а красивого,
+                цельного пространства с понятным маршрутом.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-title">Путеводитель</p>
+          <p class="footer-text">
+            Бережная подготовка к сессии и мягкая самоподдержка между встречами.
           </p>
         </div>
 
-        <div class="choice-grid">
-          <a class="choice-card choice-card-clients" href="clients.html" data-tilt>
-            <span class="choice-card-label">для себя</span>
-            <h2>Для себя</h2>
-            <p>
-              Если хочется лучше понимать себя, подготовиться к сессии
-              или бережно поддержать себя.
-            </p>
-            <ul class="choice-list">
-              <li>Диагностика состояния</li>
-              <li>Колесо баланса</li>
-              <li>Аффирмация дня и дыхательные практики</li>
-            </ul>
-            <span class="choice-cta">Перейти в раздел <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="choice-card choice-card-pros" href="psychologists.html" data-tilt>
-            <span class="choice-card-label">для практики</span>
-            <h2>Для психологов и коучей</h2>
-            <p>
-              Если хочется использовать бережные инструменты в работе с клиентами,
-              прийти на интервизию или посмотреть демоконсультацию.
-            </p>
-            <ul class="choice-list">
-              <li>Колесо баланса и дыхательные практики</li>
-              <li>Метафорические ассоциативные карты</li>
-              <li>Интервизии и демоконсультации</li>
-            </ul>
-            <span class="choice-cta">Перейти в раздел <span aria-hidden="true">→</span></span>
-          </a>
+        <div class="footer-links">
+          <a href="https://danielapsy.github.io/" target="_blank" rel="noopener noreferrer">Психолог Даниэла Шандлоренко</a>
+          <a href="https://www.youtube.com/@dnevpsy" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://calimeraclub.tilda.ws/metamirfree" target="_blank" rel="noopener noreferrer">Карта дня</a>
         </div>
+      </div>
 
-        <p class="choice-note">
-          Сайт бесплатный. Ничего не собирает и не сохраняет: всё работает только в вашем браузере.
+      <div class="container disclaimer">
+        <p>
+          Материалы сайта носят информационный и поддерживающий характер. Сайт не заменяет личную терапию,
+          консультацию психолога, психотерапевта или врача и не предназначен для постановки диагноза.
+        </p>
+
+        <p class="privacy-note">
+          Никакие ответы, тексты и результаты не отправляются на сервер и не сохраняются в браузере.
+          Всё работает только в текущем окне и исчезает после закрытия страницы или обновления сайта.
+        </p>
+
+        <p class="developer-credit">
+          Разработка сайта —
+          <a href="https://t.me/Lubashk92" target="_blank" rel="noopener noreferrer">Любовь Зимина</a>.
         </p>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <p class="footer-title">Путеводитель</p>
-        <p class="footer-text">
-          Бережная подготовка к сессии и мягкая самоподдержка между встречами.
-        </p>
-      </div>
-
-      <div class="footer-links">
-        <a href="https://danielapsy.github.io/" target="_blank" rel="noopener noreferrer">Психолог Даниэла Шандлоренко</a>
-        <a href="https://www.youtube.com/@dnevpsy" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://calimeraclub.tilda.ws/metamirfree" target="_blank" rel="noopener noreferrer">Карта дня</a>
-      </div>
-    </div>
-
-    <div class="container disclaimer">
-      <p>
-        Материалы сайта носят информационный и поддерживающий характер. Сайт не заменяет личную терапию,
-        консультацию психолога, психотерапевта или врача и не предназначен для постановки диагноза.
-      </p>
-      <p class="privacy-note">
-        Никакие ответы, тексты и результаты не отправляются на сервер и не сохраняются в браузере.
-        Всё работает только в текущем окне и исчезает после закрытия страницы или обновления сайта.
-      </p>
-      <p class="developer-credit">
-        Разработка сайта —
-        <a href="https://t.me/Lubashk92" target="_blank" rel="noopener noreferrer">Любовь Зимина</a>.
-      </p>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <script>
-    (function () {
+    (() => {
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-      if (reduceMotion || !finePointer) return;
+      const revealItems = document.querySelectorAll(".reveal");
+      const floatingCards = document.querySelectorAll(".floating-mak-card");
+      const tiltCards = document.querySelectorAll("[data-tilt]");
 
-      const maxTilt = 4;
+      if (reduceMotion) {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+        return;
+      }
 
-      document.querySelectorAll("[data-tilt]").forEach(function (card) {
-        card.addEventListener("pointermove", function (event) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.14,
+        rootMargin: "0px 0px -40px 0px"
+      });
+
+      revealItems.forEach((item, index) => {
+        item.style.transitionDelay = `${Math.min(index * 60, 220)}ms`;
+        observer.observe(item);
+      });
+
+      let ticking = false;
+
+      const updateFloating = () => {
+        const y = window.scrollY;
+        floatingCards.forEach((card) => {
+          const speed = Number(card.dataset.float || 0.12);
+          const rotate = getComputedStyle(card).getPropertyValue("--rotate");
+          card.style.transform = `translate3d(0, ${y * speed}px, 0) rotate(${rotate})`;
+        });
+        ticking = false;
+      };
+
+      const onScroll = () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateFloating);
+          ticking = true;
+        }
+      };
+
+      updateFloating();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      tiltCards.forEach((card) => {
+        card.addEventListener("mousemove", (event) => {
           const rect = card.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width - 0.5;
-          const y = (event.clientY - rect.top) / rect.height - 0.5;
-
-          card.style.setProperty("--tilt-x", (-y * maxTilt).toFixed(2) + "deg");
-          card.style.setProperty("--tilt-y", (x * maxTilt).toFixed(2) + "deg");
-          card.style.setProperty("--glow-x", ((x + 0.5) * 100).toFixed(1) + "%");
-          card.style.setProperty("--glow-y", ((y + 0.5) * 100).toFixed(1) + "%");
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          const rotateY = ((x / rect.width) - 0.5) * 10;
+          const rotateX = ((y / rect.height) - 0.5) * -8;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
         });
 
-        card.addEventListener("pointerleave", function () {
-          card.style.setProperty("--tilt-x", "0deg");
-          card.style.setProperty("--tilt-y", "0deg");
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
         });
       });
     })();
