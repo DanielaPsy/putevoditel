@@ -6,7 +6,7 @@
   <title>Для психологов и коучей — Путеводитель</title>
   <meta
     name="description"
-    content="Инструменты для психологов и коучей: колесо баланса, дыхательные практики, диагностика состояния, аффирмации, МАК, интервизии и обучение."
+    content="Инструменты для психологов и коучей: колесо баланса, дыхательные практики, диагностика состояния, аффирмации, МАК, интервизии, демоконсультации и обучение."
   />
   <link rel="canonical" href="https://danielapsy.github.io/putevoditel/psychologists.html" />
   <meta property="og:type" content="website" />
@@ -17,259 +17,667 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="crug.png" />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .page-shell {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .compact-main .section {
+      padding: 50px 0;
+    }
+
+    .compact-main .page-hero {
+      padding: 30px 0 10px;
+    }
+
+    .floating-mak-card {
+      position: absolute;
+      width: 104px;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      opacity: 0.18;
+      pointer-events: none;
+      box-shadow: 0 18px 40px rgba(71, 58, 70, 0.16);
+      z-index: 1;
+      transform: translate3d(0, 0, 0) rotate(var(--rotate));
+      will-change: transform, opacity;
+    }
+
+    .floating-mak-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .float-card-1 { top: 140px; right: 4%; --rotate: 10deg; }
+    .float-card-2 { top: 860px; left: 4%; --rotate: -10deg; }
+    .float-card-3 { top: 1640px; right: 5%; --rotate: 8deg; }
+    .float-card-4 { top: 2500px; left: 6%; --rotate: -12deg; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px) scale(0.985);
+      transition:
+        opacity 0.9s cubic-bezier(.2,.7,.2,1),
+        transform 0.9s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    [data-tilt] {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .hero-practice-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-practice-card,
+    .hero-practice-side {
+      position: relative;
+      z-index: 2;
+      background: rgba(252, 250, 248, 0.9);
+      border: 1px solid rgba(111,98,104,0.1);
+      border-radius: 28px;
+      box-shadow: 0 18px 42px rgba(111,98,104,0.08);
+      padding: 28px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .hero-practice-card h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.15rem, 4.5vw, 3.7rem);
+      line-height: 1.06;
+      color: #3f353b;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-practice-card p:last-of-type,
+    .hero-practice-side p {
+      margin: 0;
+      color: #675b63;
+    }
+
+    .hero-practice-side ul {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: #6f646b;
+      display: grid;
+      gap: 8px;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .demo-highlight {
+      background: linear-gradient(135deg, rgba(197,184,215,0.16), rgba(229,216,200,0.16));
+      border: 1px solid rgba(111,98,104,0.08);
+      border-radius: 26px;
+      box-shadow: 0 14px 34px rgba(111,98,104,0.08);
+      padding: 24px;
+    }
+
+    .demo-highlight h3,
+    .demo-terms h3 {
+      margin-top: 0;
+      color: #41363c;
+    }
+
+    .demo-highlight p,
+    .demo-terms p,
+    .demo-terms li {
+      color: #6b6067;
+    }
+
+    .demo-terms {
+      background: rgba(252,250,248,0.9);
+      border: 1px solid rgba(111,98,104,0.08);
+      border-radius: 26px;
+      box-shadow: 0 12px 30px rgba(111,98,104,0.06);
+      padding: 24px;
+    }
+
+    .demo-terms ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .price-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(141,93,194,0.08);
+      color: #5c4b67;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      [data-tilt]:hover {
+        box-shadow: 0 28px 54px rgba(111, 98, 104, 0.14);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .hero-practice-grid,
+      .demo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .floating-mak-card {
+        width: 86px;
+        opacity: 0.12;
+      }
+
+      .float-card-3,
+      .float-card-4 {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .compact-main .section {
+        padding: 38px 0;
+      }
+
+      .compact-main .page-hero {
+        padding: 22px 0 8px;
+      }
+
+      .hero-practice-card,
+      .hero-practice-side,
+      .demo-highlight,
+      .demo-terms {
+        padding: 20px 16px;
+        border-radius: 24px;
+      }
+
+      .hero-practice-card h1 {
+        font-size: 2rem;
+      }
+
+      .floating-mak-card {
+        width: 68px;
+        opacity: 0.09;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .floating-mak-card,
+      .reveal,
+      [data-tilt] {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner header-inner-main">
-      <a href="index.html" class="logo">
-        <img src="logo.png" alt="Логотип Путеводителя" class="logo-image" />
-        <span>Путеводитель</span>
-      </a>
-
-      <nav class="nav">
-        <a href="clients.html">Для себя</a>
-        <a href="psychologists.html">Для психологов и коучей</a>
-        <a href="balance.html">Колесо баланса</a>
-        <a href="breathing.html">Дыхание</a>
-        <a href="https://calimeraclub.tilda.ws/metamirfree" target="_blank" rel="noopener noreferrer">Карта дня</a>
-      </nav>
+  <div class="page-shell compact-main">
+    <div class="floating-mak-card float-card-1" data-float="0.15">
+      <img src="mak-card-1.jpg" alt="" />
     </div>
-  </header>
+    <div class="floating-mak-card float-card-2" data-float="0.12">
+      <img src="mak-card-2.jpg" alt="" />
+    </div>
+    <div class="floating-mak-card float-card-3" data-float="0.16">
+      <img src="mak-card-3.jpg" alt="" />
+    </div>
+    <div class="floating-mak-card float-card-4" data-float="0.14">
+      <img src="mak-card-4.jpg" alt="" />
+    </div>
 
-  <main>
-    <section class="page-hero compact-hero">
-      <div class="container">
-        <div class="page-hero-inner">
-          <p class="section-label">для психологов и коучей</p>
-          <h1>Путеводитель как инструмент вашей практики</h1>
-          <p>
-            Бережные инструменты, которые можно дать клиенту между встречами: колесо баланса,
-            дыхательные практики, диагностика и аффирмации. А ещё — метафорические карты,
-            интервизии, демоконсультации и обучение для коллег.
-          </p>
+    <header class="site-header">
+      <div class="container header-inner header-inner-main">
+        <a href="index.html" class="logo">
+          <img src="logo.png" alt="Логотип Путеводителя" class="logo-image" />
+          <span>Путеводитель</span>
+        </a>
 
-          <div class="hero-buttons" style="margin-top: 22px;">
-            <a class="button button-primary" href="#tools">Посмотреть инструменты</a>
-            <a class="button button-secondary" href="https://danielapsy.github.io/" target="_blank" rel="noopener noreferrer">Прийти на интервизию</a>
+        <nav class="nav">
+          <a href="clients.html">Для себя</a>
+          <a href="psychologists.html">Для психологов и коучей</a>
+          <a href="balance.html">Колесо баланса</a>
+          <a href="breathing.html">Дыхание</a>
+          <a href="https://calimeraclub.tilda.ws/metamirfree" target="_blank" rel="noopener noreferrer">Карта дня</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="hero-practice-grid">
+            <div class="hero-practice-card reveal">
+              <p class="section-label">для психологов и коучей</p>
+              <h1>Путеводитель как инструмент вашей практики</h1>
+              <p>
+                Бережные инструменты, которые можно дать клиенту между встречами: колесо баланса,
+                дыхательные практики, диагностика и аффирмации. А ещё — метафорические карты,
+                интервизии, демоконсультации и обучение для коллег.
+              </p>
+
+              <div class="hero-buttons" style="margin-top: 22px;">
+                <a class="button button-primary" href="#tools">Посмотреть инструменты</a>
+                <a class="button button-secondary" href="#demo">Посмотреть блок о демоконсультациях</a>
+              </div>
+            </div>
+
+            <div class="hero-practice-side reveal" data-tilt>
+              <p class="section-label">что здесь есть</p>
+              <h2>Для практики, опоры и обучения</h2>
+              <p>
+                Здесь собраны инструменты, которые можно использовать с клиентами, а также отдельные
+                направления для коллег: МАК, интервизии, демоконсультации и обучение.
+              </p>
+              <ul>
+                <li>Инструменты для клиентов между встречами</li>
+                <li>Карта дня и МАК</li>
+                <li>Демоконсультации и интервизии</li>
+                <li>Обучение метафорическим картам</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section compact-section" id="tools">
-      <div class="container">
-        <div class="section-heading compact-heading">
-          <p class="section-label">инструменты</p>
-          <h2>Что можно дать клиенту уже сегодня</h2>
-          <p>
-            Каждый инструмент открывается по прямой ссылке: можно отправить клиенту в мессенджере
-            или открыть вместе на сессии.
+      <section class="section" id="tools">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="section-label">инструменты</p>
+            <h2>Что можно дать клиенту уже сегодня</h2>
+            <p>
+              Каждый инструмент открывается по прямой ссылке: можно отправить клиенту в мессенджере
+              или открыть вместе на сессии.
+            </p>
+          </div>
+
+          <div class="card-grid four-columns">
+            <article class="resource-card reveal" data-tilt>
+              <p class="resource-meta">~5 минут</p>
+              <h3>Колесо баланса</h3>
+              <p>
+                Классический инструмент для работы с запросом на баланс и опоры.
+                Клиент сам оценивает сферы, видит картину целиком и может скачать PDF.
+              </p>
+              <div class="card-action">
+                <a class="button button-card full-width" href="balance.html">Открыть колесо</a>
+              </div>
+            </article>
+
+            <article class="resource-card reveal" data-tilt>
+              <p class="resource-meta">2 / 5 / 10 минут</p>
+              <h3>Дыхательные практики</h3>
+              <p>
+                Четыре ритма и таймер на 2, 5 или 10 минут.
+                Можно рекомендовать как скорую помощь при напряжении.
+              </p>
+              <div class="card-action">
+                <a class="button button-card full-width" href="breathing.html">Открыть дыхание</a>
+              </div>
+            </article>
+
+            <article class="resource-card reveal" data-tilt>
+              <p class="resource-meta">~3 минуты</p>
+              <h3>Диагностика состояния</h3>
+              <p>
+                24 вопроса о том, что происходит сейчас. На выходе — бережное описание состояния
+                и одна практика.
+              </p>
+              <div class="card-action">
+                <a class="button button-card full-width" href="test.html">Открыть диагностику</a>
+              </div>
+            </article>
+
+            <article class="resource-card reveal" data-tilt>
+              <p class="resource-meta">~1 минута</p>
+              <h3>Аффирмация дня</h3>
+              <p>
+                Темы и поддерживающие фразы. Можно использовать как фокус дня
+                или материал для обсуждения на сессии.
+              </p>
+              <div class="card-action">
+                <a class="button button-card full-width" href="affirmation.html">Открыть аффирмации</a>
+              </div>
+            </article>
+          </div>
+
+          <p class="small-note reveal" style="margin-top: 16px;">
+            Сайт ничего не собирает и не сохраняет: ответы и результаты существуют только
+            в текущем окне браузера. Это можно спокойно говорить клиентам.
+          </p>
+        </div>
+      </section>
+
+      <section class="section muted-section">
+        <div class="container">
+          <div class="card-grid three-columns">
+            <article class="resource-card reveal" data-tilt>
+              <h3>Метафорические карты</h3>
+              <p>
+                Бесплатный ресурс с картой дня и метафорическими ассоциативными картами,
+                который можно использовать в индивидуальной практике.
+              </p>
+              <div class="card-action">
+                <a
+                  class="button button-card full-width"
+                  href="https://calimeraclub.tilda.ws/metamirfree"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Открыть карту дня
+                </a>
+              </div>
+            </article>
+
+            <article class="resource-card reveal" data-tilt>
+              <h3>Обучение метафорическим картам</h3>
+              <p>
+                Отдельный блок для коллег: обучение работе с метафорическими ассоциативными картами,
+                методике применения и сопровождению клиента через образ.
+              </p>
+              <div class="card-action">
+                <a
+                  class="button button-primary full-width"
+                  href="https://calimeraclub.tilda.ws/makschoolsite"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Перейти к обучению МАК
+                </a>
+              </div>
+            </article>
+
+            <article class="resource-card reveal" data-tilt>
+              <h3>Интервизии и демоконсультации</h3>
+              <p>
+                Пространство для профессиональной опоры, разбора случаев и наблюдения за живой работой.
+              </p>
+              <div class="card-action">
+                <a
+                  class="button button-card full-width"
+                  href="https://danielapsy.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Узнать подробнее
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="demo">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="section-label">демоконсультации</p>
+            <h2>Ценность демоконсультаций в том, что они живые</h2>
+            <p>
+              Не идеальное описание плана техники, а настоящая практика, где видно,
+              насколько по-разному работает одна и та же техника на разных людях.
+            </p>
+          </div>
+
+          <div class="demo-grid">
+            <div class="demo-highlight reveal" data-tilt>
+              <h3>Почему это действительно полезно смотреть</h3>
+              <p>
+                Их будет интересно посмотреть и тем, кто уже практикует — в любом подходе,
+                и тем, кто ещё ни разу не работал с МАК.
+              </p>
+              <p style="margin-top: 14px;">
+                Я записала <strong>5 демоконсультаций</strong> и специально взяла
+                <strong>5 разных запросов</strong>, чтобы было видно, насколько по-разному
+                работает метод.
+              </p>
+
+              <p style="margin-top: 14px;"><strong>Там есть запросы на:</strong></p>
+              <ul>
+                <li>рост дохода;</li>
+                <li>отстаивание границ;</li>
+                <li>отношения с мужчинами;</li>
+                <li>страх не справиться и потерять доход;</li>
+                <li>ценность отношений с собой и обещания себе.</li>
+              </ul>
+
+              <p style="margin-top: 14px;">
+                В подборке — <strong>4 очные демоконсультации и 1 онлайн</strong>.
+                Я специально оставила онлайн в пакете, потому что многие спрашивают:
+                <strong>«А карты по видео — это то же самое?»</strong>
+              </p>
+
+              <p style="margin-top: 14px;">
+                Ответ: онлайн не менее эффективно, но есть нюансы и ограничения.
+              </p>
+            </div>
+
+            <div class="demo-terms reveal" data-tilt>
+              <h3>Что входит в пакет</h3>
+              <p>
+                Пакет демоконсультаций — это возможность не читать сухое описание метода,
+                а увидеть живой процесс работы на реальных запросах.
+              </p>
+
+              <ul>
+                <li>5 разных запросов</li>
+                <li>5 разных динамик работы</li>
+                <li>4 очных формата и 1 онлайн-демо</li>
+                <li>понимание, как техника звучит и разворачивается в реальности</li>
+              </ul>
+
+              <div class="price-box">
+                Стоимость пакета демоконсультаций — 5000
+              </div>
+
+              <div class="hero-buttons" style="margin-top: 18px;">
+                <a class="button button-primary" href="https://t.me/" target="_blank" rel="noopener noreferrer">
+                  Написать в Telegram
+                </a>
+                <a class="button button-secondary" href="https://danielapsy.github.io/" target="_blank" rel="noopener noreferrer">
+                  Личный сайт психолога
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section muted-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="section-label">faq</p>
+            <h2>Частые вопросы</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item reveal">
+              <summary>Можно ли использовать инструменты в своей практике?</summary>
+              <p>
+                Да. «Путеводитель» — открытый бесплатный инструмент. Вы можете давать ссылки клиентам,
+                открывать страницы вместе на сессии и использовать результаты как материал для обсуждения.
+              </p>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>Сайт собирает данные клиентов?</summary>
+              <p>
+                Нет. Сайт ничего не отправляет на сервер и не сохраняет в браузере.
+                Ответы и результаты существуют только в текущем окне.
+              </p>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>Это бесплатно?</summary>
+              <p>
+                Для вас и ваших клиентов инструменты сайта бесплатны.
+                Интервизии, демоконсультации и обучение оплачиваются отдельно.
+              </p>
+            </details>
+
+            <details class="faq-item reveal">
+              <summary>Кому подойдут демоконсультации?</summary>
+              <p>
+                И тем, кто уже работает с клиентами, и тем, кто только присматривается к МАК.
+                Важна не только техника, но и возможность увидеть живую работу.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="specialists-block reveal">
+            <div class="specialists-text">
+              <p class="section-label">реквизиты для психологов и коучей</p>
+              <h2>Юридическая информация</h2>
+              <p>
+                ООО ЦЕНТР ПСИХОЛОГИИ И РАЗВИТИЯ ЛИЧНОСТИ «ПУТЕВОДИТЕЛЬ»<br />
+                ИНН 7804720040<br />
+                ОГРН/ОГРНИП 1267800015823
+              </p>
+              <p>
+                Тел: <a href="tel:+79643326432">+7 (964) 332 64 32</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-title">Путеводитель</p>
+          <p class="footer-text">
+            Бережная подготовка к сессии и мягкая самоподдержка между встречами.
           </p>
         </div>
 
-        <div class="card-grid four-columns">
-          <article class="resource-card">
-            <p class="resource-meta">~5 минут</p>
-            <h3>Колесо баланса</h3>
-            <p>
-              Классический инструмент для работы с запросом на баланс и опоры.
-              Клиент сам оценивает сферы, видит картину целиком и может скачать PDF.
-            </p>
-            <div class="card-action">
-              <a class="button button-card full-width" href="balance.html">Открыть колесо</a>
-            </div>
-          </article>
-
-          <article class="resource-card">
-            <p class="resource-meta">2 / 5 / 10 минут</p>
-            <h3>Дыхательные практики</h3>
-            <p>
-              Четыре ритма и таймер на 2, 5 или 10 минут.
-              Можно рекомендовать как скорую помощь при напряжении.
-            </p>
-            <div class="card-action">
-              <a class="button button-card full-width" href="breathing.html">Открыть дыхание</a>
-            </div>
-          </article>
-
-          <article class="resource-card">
-            <p class="resource-meta">~3 минуты</p>
-            <h3>Диагностика состояния</h3>
-            <p>
-              24 вопроса о том, что происходит сейчас. На выходе — бережное описание состояния
-              и одна практика.
-            </p>
-            <div class="card-action">
-              <a class="button button-card full-width" href="test.html">Открыть диагностику</a>
-            </div>
-          </article>
-
-          <article class="resource-card">
-            <p class="resource-meta">~1 минута</p>
-            <h3>Аффирмация дня</h3>
-            <p>
-              Темы и поддерживающие фразы. Можно использовать как фокус дня
-              или материал для обсуждения на сессии.
-            </p>
-            <div class="card-action">
-              <a class="button button-card full-width" href="affirmation.html">Открыть аффирмации</a>
-            </div>
-          </article>
+        <div class="footer-links">
+          <a href="https://danielapsy.github.io/" target="_blank" rel="noopener noreferrer">Психолог Даниэла Шандлоренко</a>
+          <a href="https://www.youtube.com/@dnevpsy" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://calimeraclub.tilda.ws/metamirfree" target="_blank" rel="noopener noreferrer">Карта дня</a>
         </div>
+      </div>
 
-        <p class="small-note" style="margin-top: 16px;">
-          Сайт ничего не собирает и не сохраняет: ответы и результаты существуют только
-          в текущем окне браузера. Это можно спокойно говорить клиентам.
+      <div class="container disclaimer">
+        <p>
+          Материалы сайта носят информационный и поддерживающий характер. Сайт не заменяет личную терапию,
+          консультацию психолога, психотерапевта или врача и не предназначен для постановки диагноза.
+        </p>
+
+        <p class="privacy-note">
+          Никакие ответы, тексты и результаты не отправляются на сервер и не сохраняются в браузере.
+          Всё работает только в текущем окне и исчезает после закрытия страницы или обновления сайта.
+        </p>
+
+        <p class="developer-credit">
+          Разработка сайта —
+          <a href="https://t.me/Lubashk92" target="_blank" rel="noopener noreferrer">Любовь Зимина</a>.
         </p>
       </div>
-    </section>
+    </footer>
+  </div>
 
-    <section class="section muted-section compact-section">
-      <div class="container">
-        <div class="card-grid three-columns">
-          <article class="resource-card">
-            <h3>Метафорические карты</h3>
-            <p>
-              Бесплатный ресурс с картой дня и метафорическими ассоциативными картами,
-              который можно использовать в индивидуальной практике.
-            </p>
-            <div class="card-action">
-              <a
-                class="button button-card full-width"
-                href="https://calimeraclub.tilda.ws/metamirfree"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Открыть карту дня
-              </a>
-            </div>
-          </article>
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealItems = document.querySelectorAll(".reveal");
+      const floatingCards = document.querySelectorAll(".floating-mak-card");
+      const tiltCards = document.querySelectorAll("[data-tilt]");
 
-          <article class="resource-card">
-            <h3>Обучение метафорическим картам</h3>
-            <p>
-              Отдельный блок для коллег: обучение работе с метафорическими ассоциативными картами,
-              методике применения и сопровождению клиента через образ.
-            </p>
-            <div class="card-action">
-              <a
-                class="button button-primary full-width"
-                href="https://calimeraclub.tilda.ws/makschoolsite"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Перейти к обучению МАК
-              </a>
-            </div>
-          </article>
+      if (reduceMotion) {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+        return;
+      }
 
-          <article class="resource-card">
-            <h3>Интервизии и демоконсультации</h3>
-            <p>
-              Пространство для профессиональной опоры, разбора случаев и наблюдения за живой работой.
-            </p>
-            <div class="card-action">
-              <a
-                class="button button-card full-width"
-                href="https://danielapsy.github.io/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Узнать подробнее
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.14,
+        rootMargin: "0px 0px -50px 0px"
+      });
 
-    <section class="section compact-section">
-      <div class="container">
-        <div class="section-heading compact-heading">
-          <p class="section-label">faq</p>
-          <h2>Частые вопросы</h2>
-        </div>
+      revealItems.forEach((item, index) => {
+        item.style.transitionDelay = `${Math.min(index * 55, 220)}ms`;
+        observer.observe(item);
+      });
 
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>Можно ли использовать инструменты в своей практике?</summary>
-            <p>
-              Да. «Путеводитель» — открытый бесплатный инструмент. Вы можете давать ссылки клиентам,
-              открывать страницы вместе на сессии и использовать результаты как материал для обсуждения.
-            </p>
-          </details>
+      let ticking = false;
 
-          <details class="faq-item">
-            <summary>Сайт собирает данные клиентов?</summary>
-            <p>
-              Нет. Сайт ничего не отправляет на сервер и не сохраняет в браузере.
-              Ответы и результаты существуют только в текущем окне.
-            </p>
-          </details>
+      const updateFloating = () => {
+        const y = window.scrollY;
+        floatingCards.forEach((card) => {
+          const speed = Number(card.dataset.float || 0.12);
+          const rotate = getComputedStyle(card).getPropertyValue("--rotate");
+          card.style.transform = `translate3d(0, ${y * speed}px, 0) rotate(${rotate})`;
+        });
+        ticking = false;
+      };
 
-          <details class="faq-item">
-            <summary>Это бесплатно?</summary>
-            <p>
-              Для вас и ваших клиентов инструменты сайта бесплатны.
-              Интервизии, демоконсультации и обучение проводятся отдельно.
-            </p>
-          </details>
-        </div>
-      </div>
-    </section>
+      const onScroll = () => {
+        if (!ticking) {
+          requestAnimationFrame(updateFloating);
+          ticking = true;
+        }
+      };
 
-    <section class="section muted-section compact-section">
-      <div class="container">
-        <div class="specialists-block">
-          <div class="specialists-text">
-            <p class="section-label">реквизиты для психологов и коучей</p>
-            <h2>Юридическая информация</h2>
-            <p>
-              ООО ЦЕНТР ПСИХОЛОГИИ И РАЗВИТИЯ ЛИЧНОСТИ «ПУТЕВОДИТЕЛЬ»<br />
-              ИНН 7804720040<br />
-              ОГРН/ОГРНИП 1267800015823
-            </p>
-            <p>
-              Тел: <a href="tel:+79643326432">+7 (964) 332 64 32</a>
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+      updateFloating();
+      window.addEventListener("scroll", onScroll, { passive: true });
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <p class="footer-title">Путеводитель</p>
-        <p class="footer-text">
-          Бережная подготовка к сессии и мягкая самоподдержка между встречами.
-        </p>
-      </div>
+      tiltCards.forEach((card) => {
+        card.addEventListener("mousemove", (event) => {
+          const rect = card.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          const rotateY = ((x / rect.width) - 0.5) * 10;
+          const rotateX = ((y / rect.height) - 0.5) * -8;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
 
-      <div class="footer-links">
-        <a href="https://danielapsy.github.io/" target="_blank" rel="noopener noreferrer">Психолог Даниэла Шандлоренко</a>
-        <a href="https://www.youtube.com/@dnevpsy" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://calimeraclub.tilda.ws/metamirfree" target="_blank" rel="noopener noreferrer">Карта дня</a>
-      </div>
-    </div>
-
-    <div class="container disclaimer">
-      <p>
-        Материалы сайта носят информационный и поддерживающий характер. Сайт не заменяет личную терапию,
-        консультацию психолога, психотерапевта или врача и не предназначен для постановки диагноза.
-      </p>
-
-      <p class="privacy-note">
-        Никакие ответы, тексты и результаты не отправляются на сервер и не сохраняются в браузере.
-        Всё работает только в текущем окне и исчезает после закрытия страницы или обновления сайта.
-      </p>
-
-      <p class="developer-credit">
-        Разработка сайта —
-        <a href="https://t.me/Lubashk92" target="_blank" rel="noopener noreferrer">Любовь Зимина</a>.
-      </p>
-    </div>
-  </footer>
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
